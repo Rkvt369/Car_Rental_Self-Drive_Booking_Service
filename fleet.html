@@ -15,12 +15,38 @@
       gap: var(--space-8);
       margin-top: var(--space-8);
     }
+    /* Sticky so the column tracks the grid instead of leaving a dead gutter */
     .filters-sidebar {
+      position: sticky;
+      top: 96px;
+      align-self: start;
+      height: fit-content;
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
       background-color: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: var(--radius);
       padding: var(--space-6);
-      height: fit-content;
+    }
+    .filter-help {
+      margin-top: var(--space-6);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--border-color);
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+    .filter-help strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+    .filter-help a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+      color: var(--accent);
+      font-weight: 600;
     }
     .filter-group {
       margin-bottom: var(--space-6);
@@ -47,10 +73,123 @@
     .filter-label input {
       accent-color: var(--accent);
     }
+    /* Tighter rhythm below the grid so the page does not end in dead space */
+    .fleet-section {
+      padding-top: var(--space-12);
+      padding-bottom: var(--space-16);
+    }
+    .fleet-pagination {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-2);
+      margin-top: var(--space-8);
+    }
+    /* Collapse trigger: mobile only */
+    .filters-toggle { display: none; }
+
     @media (max-width: 768px) {
       .fleet-layout {
         grid-template-columns: 1fr;
       }
+      .filters-sidebar {
+        position: sticky;
+        top: 72px;
+        z-index: 20;
+        max-height: none;
+        overflow: visible;
+        padding: 0;
+      }
+      .filters-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        width: 100%;
+        padding: var(--space-4);
+        border: none;
+        border-radius: var(--radius);
+        background-color: var(--card-bg);
+        color: var(--text-primary);
+        font-family: var(--font-heading);
+        font-size: var(--text-base);
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .filters-toggle-title,
+      .filters-toggle-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+      }
+      .filters-toggle-title i { color: var(--accent); font-size: 20px; }
+      .filters-count {
+        padding: 2px var(--space-2);
+        border-radius: 999px;
+        background-color: var(--accent-soft);
+        color: var(--accent);
+        font-family: var(--font-body);
+        font-size: var(--text-xs);
+        font-weight: 600;
+      }
+      .filters-caret {
+        font-size: 18px;
+        color: var(--text-secondary);
+        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .filters-toggle[aria-expanded="true"] .filters-caret {
+        transform: rotate(180deg);
+      }
+
+      /* Collapsed by default; height animates on toggle */
+      .filters-body {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .filters-body > * { overflow: hidden; }
+      .filters-sidebar.is-open .filters-body {
+        grid-template-rows: 1fr;
+      }
+      .filters-inner {
+        padding: 0 var(--space-4) var(--space-4);
+      }
+      .filters-sidebar.is-open .filters-inner {
+        border-top: 1px solid var(--border-color);
+        padding-top: var(--space-4);
+      }
+
+      /* Compact chip rows instead of tall checkbox stacks */
+      .filter-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin-bottom: var(--space-6);
+      }
+      .filter-group h4 {
+        flex: 0 0 100%;
+        margin-bottom: var(--space-1);
+        padding-bottom: var(--space-2);
+      }
+      .filter-group > input[type="range"],
+      .filter-group > div {
+        flex: 0 0 100%;
+      }
+      .filter-label {
+        margin-bottom: 0;
+        padding: var(--space-2) var(--space-3);
+        border: 1px solid var(--border-color);
+        border-radius: 999px;
+        background-color: var(--bg-primary);
+      }
+      .filter-label:has(input:checked) {
+        border-color: var(--accent);
+        background-color: var(--accent-soft);
+        color: var(--accent);
+      }
+    }
+
+    @media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+      .filters-body { transition: none; }
     }
   </style>
 </head>
@@ -69,13 +208,13 @@
         <a href="coverage.html" class="nav-link">Coverage Areas</a>
         <a href="pricing.html" class="nav-link">Pricing</a>
         <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
         <a href="dashboard.html" class="nav-link">Dashboard</a>
       </nav>
       <div class="nav-actions">
-        <a href="login.html" class="nav-link">Login</a>
         <button class="btn-icon theme-toggle" aria-label="Toggle Theme"><i class="ph ph-moon"></i></button>
         <button class="btn-icon rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
-        <a href="fleet.html" class="btn btn-primary">Book Now</a>
+        <a href="login.html" class="btn btn-primary">Login</a>
       </div>
       <div class="hamburger">
         <span></span><span></span><span></span>
@@ -99,15 +238,15 @@
         <a href="coverage.html" class="nav-link">Coverage Areas</a>
         <a href="pricing.html" class="nav-link">Pricing</a>
         <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
         <a href="dashboard.html" class="nav-link">Dashboard</a>
-        <a href="login.html" class="nav-link">Login</a>
     </nav>
     <div class="nav-actions" style="margin-top:auto;">
       <div style="display:flex; gap:16px; margin-bottom: 24px; justify-content:center;">
         <button class="btn-icon theme-toggle"><i class="ph ph-moon"></i></button>
         <button class="btn-icon rtl-toggle"><i class="ph ph-arrows-left-right"></i></button>
       </div>
-      <a href="fleet.html" class="btn btn-primary btn-full">Book Now</a>
+      <a href="login.html" class="btn btn-primary btn-full">Login</a>
     </div>
   </div>
 
@@ -148,11 +287,21 @@
     </section>
 
     <!-- Fleet Content -->
-    <section class="section">
+    <section class="section fleet-section">
       <div class="container fleet-layout">
         
         <!-- Filters -->
         <aside class="filters-sidebar">
+          <button type="button" class="filters-toggle" aria-expanded="false" aria-controls="filtersBody">
+            <span class="filters-toggle-title"><i class="ph ph-sliders-horizontal"></i> Filters</span>
+            <span class="filters-toggle-meta">
+              <span class="filters-count">1 active</span>
+              <i class="ph ph-caret-down filters-caret"></i>
+            </span>
+          </button>
+
+          <div class="filters-body" id="filtersBody">
+          <div class="filters-inner">
           <div class="filter-group">
             <h4>Vehicle Category</h4>
             <label class="filter-label"><input type="checkbox" checked> All</label>
@@ -182,6 +331,14 @@
             </div>
           </div>
           <button class="btn btn-outline btn-full">Reset Filters</button>
+
+          <div class="filter-help">
+            <strong>Not sure what to pick?</strong>
+            Tell us your route and dates — we'll match you with the right vehicle.
+            <a href="contact.html">Talk to an advisor <i class="ph ph-arrow-right"></i></a>
+          </div>
+          </div>
+          </div>
         </aside>
 
         <!-- Grid -->
@@ -325,7 +482,7 @@
           </div>
 
           <!-- Pagination -->
-          <div style="display: flex; justify-content: center; gap: var(--space-2); margin-top: var(--space-12);">
+          <div class="fleet-pagination">
             <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4);">1</button>
             <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4); background-color: var(--accent); color: #fff; border-color: var(--accent);">2</button>
             <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4);">3</button>
@@ -348,7 +505,7 @@
           <p style="color: var(--text-secondary); font-size: var(--text-sm); margin-bottom: var(--space-4);">Premium self-drive car rental service. Engineered for reliability, built for the open road.</p>
           <div style="display: flex; gap: var(--space-2);">
             <a href="#" class="btn-icon"><i class="ph ph-instagram-logo"></i></a>
-            <a href="#" class="btn-icon"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#" class="btn-icon"><i class="ph ph-x-logo"></i></a>
             <a href="#" class="btn-icon"><i class="ph ph-facebook-logo"></i></a>
           </div>
         </div>
@@ -388,5 +545,30 @@
 
   <script src="assets/js/main.js"></script>
   <script src="assets/js/availability.js"></script>
+  <script>
+    // Collapsible filter panel (mobile only; the toggle is display:none above 768px)
+    (function () {
+      const sidebar = document.querySelector('.filters-sidebar');
+      const toggle = document.querySelector('.filters-toggle');
+      const count = document.querySelector('.filters-count');
+      if (!sidebar || !toggle) return;
+
+      toggle.addEventListener('click', function () {
+        const open = sidebar.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      // Keep the badge in step with the checkboxes
+      const boxes = sidebar.querySelectorAll('.filter-label input[type="checkbox"]');
+      const updateCount = () => {
+        if (!count) return;
+        const n = sidebar.querySelectorAll('.filter-label input[type="checkbox"]:checked').length;
+        count.textContent = n + ' active';
+        count.style.display = n ? '' : 'none';
+      };
+      boxes.forEach(box => box.addEventListener('change', updateCount));
+      updateCount();
+    })();
+  </script>
 </body>
 </html>

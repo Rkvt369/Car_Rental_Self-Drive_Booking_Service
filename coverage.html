@@ -54,16 +54,199 @@
       font-size: 18px;
       margin-top: 2px;
     }
-    .map-placeholder {
+    /* ---------- Mock coverage map ---------- */
+    .map-shell {
+      --map-water: #DCE3EC;
+      --map-land: #F2F5F8;
+      --map-land-edge: #C6D0DB;
+      --map-grid: rgba(20, 22, 26, 0.05);
+      --map-road: #FFFFFF;
+      --map-road-edge: #CDD6E0;
+
+      position: relative;
       width: 100%;
-      height: 400px;
-      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--map-water);
+      box-shadow: var(--shadow);
+      margin-bottom: var(--space-12);
+    }
+    [data-theme="dark"] .map-shell {
+      --map-water: #10141A;
+      --map-land: #1A1F26;
+      --map-land-edge: #2B333D;
+      --map-grid: rgba(255, 255, 255, 0.05);
+      --map-road: #2E3742;
+      --map-road-edge: #3A444F;
+    }
+    .map-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      aspect-ratio: 1200 / 520;
+    }
+    .map-land {
+      fill: var(--map-land);
+      stroke: var(--map-land-edge);
+      stroke-width: 1.5;
+    }
+    .map-road {
+      fill: none;
+      stroke: var(--map-road);
+      stroke-width: 7;
+      stroke-linecap: round;
+    }
+    .map-road-casing {
+      fill: none;
+      stroke: var(--map-road-edge);
+      stroke-width: 10;
+      stroke-linecap: round;
+    }
+    .map-route {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 10 12;
+      opacity: 0.9;
+      animation: routeFlow 1.4s linear infinite;
+    }
+    @keyframes routeFlow {
+      to { stroke-dashoffset: -22; }
+    }
+    .map-radius {
+      fill: var(--accent);
+      opacity: 0.09;
+    }
+    .map-pulse {
+      fill: var(--accent);
+      opacity: 0.28;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pinPulse 2.6s ease-out infinite;
+    }
+    @keyframes pinPulse {
+      0%   { transform: scale(0.5); opacity: 0.35; }
+      70%  { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .map-pin {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .map-pin:hover, .map-pin:focus-visible {
+      transform: scale(1.14);
+      outline: none;
+    }
+    .map-pin-body { fill: var(--accent); }
+    .map-pin-dot  { fill: #FFFFFF; }
+    .map-pin-label {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+      fill: var(--text-primary);
+      paint-order: stroke;
+      stroke: var(--map-land);
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .map-pin-sub {
+      font-family: var(--font-body);
+      font-size: 12px;
+      fill: var(--text-secondary);
+      paint-order: stroke;
+      stroke: var(--map-land);
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .map-legend {
+      position: absolute;
+      left: var(--space-4);
+      bottom: var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-3) var(--space-4);
       border-radius: var(--radius);
+      background-color: var(--card-glass);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border: 1px solid var(--border-color);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+    }
+    .map-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .map-legend .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+    .map-legend .swatch-soft {
+      background-color: var(--accent);
+      opacity: 0.25;
+    }
+    .map-badge {
+      position: absolute;
+      top: var(--space-4);
+      left: var(--space-4);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      border-radius: 999px;
+      background-color: var(--card-glass);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border: 1px solid var(--border-color);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .map-badge i { color: var(--accent); font-size: 14px; }
+    .map-zoom {
+      position: absolute;
+      top: var(--space-4);
+      right: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background-color: var(--card-glass);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+    }
+    .map-zoom button {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 16px;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-secondary);
-      margin-bottom: var(--space-12);
+    }
+    .map-zoom button + button { border-top: 1px solid var(--border-color); }
+    .map-zoom button:hover:not(:disabled) { background-color: var(--accent-soft); color: var(--accent); }
+    .map-zoom button:disabled { opacity: 0.35; cursor: default; }
+    @media (max-width: 768px) {
+      .map-legend { display: none; }
+      .map-pin-sub { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .map-route, .map-pulse { animation: none; }
     }
   </style>
 </head>
@@ -82,13 +265,13 @@
         <a href="coverage.html" class="nav-link active">Coverage Areas</a>
         <a href="pricing.html" class="nav-link">Pricing</a>
         <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
         <a href="dashboard.html" class="nav-link">Dashboard</a>
       </nav>
       <div class="nav-actions">
-        <a href="login.html" class="nav-link">Login</a>
         <button class="btn-icon theme-toggle" aria-label="Toggle Theme"><i class="ph ph-moon"></i></button>
         <button class="btn-icon rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
-        <a href="fleet.html" class="btn btn-primary">Book Now</a>
+        <a href="login.html" class="btn btn-primary">Login</a>
       </div>
       <div class="hamburger">
         <span></span><span></span><span></span>
@@ -112,15 +295,15 @@
         <a href="coverage.html" class="nav-link active">Coverage Areas</a>
         <a href="pricing.html" class="nav-link">Pricing</a>
         <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
         <a href="dashboard.html" class="nav-link">Dashboard</a>
-        <a href="login.html" class="nav-link">Login</a>
     </nav>
     <div class="nav-actions" style="margin-top:auto;">
       <div style="display:flex; gap:16px; margin-bottom: 24px; justify-content:center;">
         <button class="btn-icon theme-toggle"><i class="ph ph-moon"></i></button>
         <button class="btn-icon rtl-toggle"><i class="ph ph-arrows-left-right"></i></button>
       </div>
-      <a href="fleet.html" class="btn btn-primary btn-full">Book Now</a>
+      <a href="login.html" class="btn btn-primary btn-full">Login</a>
     </div>
   </div>
 
@@ -132,12 +315,96 @@
         <p class="text-subheading">DriveGo is currently available in major metropolitan areas, with convenient pickup hubs and airport locations.</p>
       </div>
 
-      <!-- Map Placeholder -->
-      <div class="map-placeholder">
-        <!-- Placeholder for Google Maps Iframe -->
-        <div style="text-align: center;">
-          <i class="ph ph-map-trifold" style="font-size: 48px; margin-bottom: var(--space-2);"></i>
-          <p>Interactive Coverage Map<br><span style="font-size: var(--text-xs);">[ Google Maps Integration Placeholder ]</span></p>
+      <!-- Mock Coverage Map -->
+      <div class="map-shell">
+        <svg class="map-canvas" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid meet" role="img"
+             aria-label="Illustrative map showing DriveGo pickup hubs in New York, Los Angeles, Chicago and Miami">
+          <defs>
+            <pattern id="mapGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+              <path d="M48 0 L0 0 0 48" fill="none" stroke="var(--map-grid)" stroke-width="1"/>
+            </pattern>
+          </defs>
+
+          <!-- Water base -->
+          <rect width="1200" height="520" fill="var(--map-water)"/>
+
+          <!-- Landmasses -->
+          <path class="map-land" d="M60 118 C170 66, 300 58, 430 84 C540 106, 610 82, 720 96 C840 112, 930 84, 1030 112 C1108 134, 1150 190, 1136 262 C1122 340, 1050 386, 962 402 C880 416, 830 452, 742 456 C640 462, 566 428, 468 424 C360 420, 286 452, 200 424 C104 392, 52 320, 56 240 C58 190, 52 146, 60 118 Z"/>
+          <path class="map-land" d="M132 452 C196 430, 268 448, 300 480 C318 498, 306 520, 268 520 L150 520 C112 512, 100 466, 132 452 Z"/>
+          <path class="map-land" d="M1006 32 C1078 18, 1152 40, 1160 78 C1166 106, 1128 120, 1084 112 C1030 102, 976 66, 1006 32 Z"/>
+
+          <!-- Grid overlay -->
+          <rect width="1200" height="520" fill="url(#mapGrid)"/>
+
+          <!-- Road network -->
+          <g>
+            <path class="map-road-casing" d="M150 300 C340 250, 470 330, 640 296 C800 264, 900 210, 1080 214"/>
+            <path class="map-road"        d="M150 300 C340 250, 470 330, 640 296 C800 264, 900 210, 1080 214"/>
+            <path class="map-road-casing" d="M230 130 C300 230, 420 260, 520 360 C600 440, 720 430, 830 396"/>
+            <path class="map-road"        d="M230 130 C300 230, 420 260, 520 360 C600 440, 720 430, 830 396"/>
+            <path class="map-road-casing" d="M980 110 C930 200, 960 300, 1010 360"/>
+            <path class="map-road"        d="M980 110 C930 200, 960 300, 1010 360"/>
+          </g>
+
+          <!-- Active route between two hubs -->
+          <path class="map-route" d="M212 286 C420 214, 620 250, 792 208"/>
+
+          <!-- Coverage radii -->
+          <circle class="map-radius" cx="1012" cy="212" r="86"/>
+          <circle class="map-radius" cx="792"  cy="208" r="72"/>
+          <circle class="map-radius" cx="212"  cy="286" r="80"/>
+          <circle class="map-radius" cx="946"  cy="404" r="62"/>
+
+          <!-- Pins -->
+          <g class="map-pin">
+            <title>New York — 3 hubs</title>
+            <circle class="map-pulse" cx="1012" cy="212" r="14"/>
+            <path class="map-pin-body" d="M1012 176 a20 20 0 0 1 20 20 c0 15 -20 36 -20 36 s-20 -21 -20 -36 a20 20 0 0 1 20 -20 Z"/>
+            <circle class="map-pin-dot" cx="1012" cy="196" r="7"/>
+            <text class="map-pin-label" x="1012" y="256" text-anchor="middle">New York</text>
+            <text class="map-pin-sub"   x="1012" y="274" text-anchor="middle">3 hubs</text>
+          </g>
+
+          <g class="map-pin">
+            <title>Chicago — 2 hubs</title>
+            <circle class="map-pulse" cx="792" cy="208" r="14"/>
+            <path class="map-pin-body" d="M792 172 a20 20 0 0 1 20 20 c0 15 -20 36 -20 36 s-20 -21 -20 -36 a20 20 0 0 1 20 -20 Z"/>
+            <circle class="map-pin-dot" cx="792" cy="192" r="7"/>
+            <text class="map-pin-label" x="792" y="252" text-anchor="middle">Chicago</text>
+            <text class="map-pin-sub"   x="792" y="270" text-anchor="middle">2 hubs</text>
+          </g>
+
+          <g class="map-pin">
+            <title>Los Angeles — 3 hubs</title>
+            <circle class="map-pulse" cx="212" cy="286" r="14"/>
+            <path class="map-pin-body" d="M212 250 a20 20 0 0 1 20 20 c0 15 -20 36 -20 36 s-20 -21 -20 -36 a20 20 0 0 1 20 -20 Z"/>
+            <circle class="map-pin-dot" cx="212" cy="270" r="7"/>
+            <text class="map-pin-label" x="212" y="330" text-anchor="middle">Los Angeles</text>
+            <text class="map-pin-sub"   x="212" y="348" text-anchor="middle">3 hubs</text>
+          </g>
+
+          <g class="map-pin">
+            <title>Miami — 2 hubs</title>
+            <circle class="map-pulse" cx="946" cy="404" r="14"/>
+            <path class="map-pin-body" d="M946 368 a20 20 0 0 1 20 20 c0 15 -20 36 -20 36 s-20 -21 -20 -36 a20 20 0 0 1 20 -20 Z"/>
+            <circle class="map-pin-dot" cx="946" cy="388" r="7"/>
+            <text class="map-pin-label" x="946" y="448" text-anchor="middle">Miami</text>
+            <text class="map-pin-sub"   x="946" y="466" text-anchor="middle">2 hubs</text>
+          </g>
+        </svg>
+
+        <div class="map-badge"><i class="ph-fill ph-broadcast"></i> Live coverage · 4 cities</div>
+
+        <div class="map-zoom">
+          <button type="button" aria-label="Zoom in"><i class="ph ph-plus"></i></button>
+          <button type="button" aria-label="Zoom out"><i class="ph ph-minus"></i></button>
+        </div>
+
+        <div class="map-legend">
+          <span><i class="swatch"></i> Pickup hub</span>
+          <span><i class="swatch swatch-soft"></i> Delivery radius</span>
+          <span><i class="ph ph-path" style="color: var(--accent);"></i> Popular route</span>
+          <span style="opacity: 0.7;">Illustrative map</span>
         </div>
       </div>
 
@@ -263,7 +530,7 @@
           <p style="color: var(--text-secondary); font-size: var(--text-sm); margin-bottom: var(--space-4);">Premium self-drive car rental service. Engineered for reliability, built for the open road.</p>
           <div style="display: flex; gap: var(--space-2);">
             <a href="#" class="btn-icon"><i class="ph ph-instagram-logo"></i></a>
-            <a href="#" class="btn-icon"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#" class="btn-icon"><i class="ph ph-x-logo"></i></a>
             <a href="#" class="btn-icon"><i class="ph ph-facebook-logo"></i></a>
           </div>
         </div>
@@ -302,5 +569,35 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script>
+    // Mock map zoom: scales the illustration within its clipped shell.
+    (function () {
+      const canvas = document.querySelector('.map-canvas');
+      const zoom = document.querySelector('.map-zoom');
+      if (!canvas || !zoom) return;
+
+      const LEVELS = [1, 1.3, 1.7];
+      let level = 0;
+
+      const apply = () => {
+        canvas.style.transform = 'scale(' + LEVELS[level] + ')';
+        canvas.style.transformOrigin = 'center center';
+        canvas.style.transition = 'transform 0.35s cubic-bezier(0.4, 0, 0.2, 1)';
+        zoom.children[0].disabled = level === LEVELS.length - 1;
+        zoom.children[1].disabled = level === 0;
+      };
+
+      zoom.children[0].addEventListener('click', () => {
+        level = Math.min(level + 1, LEVELS.length - 1);
+        apply();
+      });
+      zoom.children[1].addEventListener('click', () => {
+        level = Math.max(level - 1, 0);
+        apply();
+      });
+
+      apply();
+    })();
+  </script>
 </body>
 </html>

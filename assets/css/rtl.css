@@ -74,3 +74,9 @@ html[dir="rtl"] .hero-split-content > div, body.rtl .hero-split-content > div {
   margin-left: 10%;
   margin-right: auto;
 }
+
+@media (max-width: 1024px) {
+  html[dir="rtl"] .hero-split-content > div, body.rtl .hero-split-content > div {
+    margin-left: auto;
+  }
+}

@@ -16,12 +16,27 @@
     }
     .hero-split-content {
       flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
       padding: var(--space-12) var(--space-8);
       position: relative;
       z-index: 2;
+    }
+    .hero-split-inner {
+      max-width: 600px;
+      width: 100%;
+      margin-left: auto;
+      margin-right: 10%;
+    }
+    .hero-split-inner h1 {
+      overflow-wrap: break-word;
+    }
+    .checker-dates {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-4);
     }
     .hero-split-image {
       flex: 1;
@@ -85,6 +100,24 @@
       .hero-split-image::after {
         background: linear-gradient(to bottom, var(--bg-primary) 0%, transparent 50%);
       }
+      .hero-split-inner {
+        margin-right: auto;
+      }
+    }
+    @media (max-width: 600px) {
+      .hero-split-content {
+        padding: var(--space-8) var(--space-4);
+      }
+      .floating-checker {
+        padding: var(--space-4);
+        margin-top: var(--space-6);
+      }
+      .hero-meta {
+        gap: var(--space-3) var(--space-4);
+      }
+      .checker-dates {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
   </style>
 </head>
@@ -103,13 +136,13 @@
         <a href="coverage.html" class="nav-link">Coverage Areas</a>
         <a href="pricing.html" class="nav-link">Pricing</a>
         <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
         <a href="dashboard.html" class="nav-link">Dashboard</a>
       </nav>
       <div class="nav-actions">
-        <a href="login.html" class="nav-link">Login</a>
         <button class="btn-icon theme-toggle" aria-label="Toggle Theme"><i class="ph ph-moon"></i></button>
         <button class="btn-icon rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
-        <a href="fleet.html" class="btn btn-primary">Book Now</a>
+        <a href="login.html" class="btn btn-primary">Login</a>
       </div>
       <div class="hamburger">
         <span></span><span></span><span></span>
@@ -133,15 +166,15 @@
         <a href="coverage.html" class="nav-link">Coverage Areas</a>
         <a href="pricing.html" class="nav-link">Pricing</a>
         <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
         <a href="dashboard.html" class="nav-link">Dashboard</a>
-        <a href="login.html" class="nav-link">Login</a>
     </nav>
     <div class="nav-actions" style="margin-top:auto;">
       <div style="display:flex; gap:16px; margin-bottom: 24px; justify-content:center;">
         <button class="btn-icon theme-toggle"><i class="ph ph-moon"></i></button>
         <button class="btn-icon rtl-toggle"><i class="ph ph-arrows-left-right"></i></button>
       </div>
-      <a href="fleet.html" class="btn btn-primary btn-full">Book Now</a>
+      <a href="login.html" class="btn btn-primary btn-full">Login</a>
     </div>
   </div>
 
@@ -149,7 +182,7 @@
     <!-- Hero Section (Split Layout) -->
     <section class="hero-split">
       <div class="hero-split-content fade-in-up">
-        <div style="max-width: 600px; margin-left: auto; margin-right: 10%;">
+        <div class="hero-split-inner">
           <span class="eyebrow">Premium Mobility</span>
           <h1 style="text-align: left; margin-bottom: var(--space-4);">Redefining <span class="text-gradient">the Drive.</span></h1>
           <p style="color: var(--text-secondary); font-size: var(--text-lg); margin-bottom: var(--space-6); line-height: 1.7;">Experience zero-friction rentals, transparent pricing, and the finest vehicles on the road.</p>
@@ -171,7 +204,7 @@
                   <option value="chi">Chicago</option>
                 </select>
               </div>
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+              <div class="checker-dates">
                 <div class="form-group">
                   <label class="form-label">Pickup Date</label>
                   <input type="date" class="form-control" name="pickup_date" required>
@@ -194,8 +227,42 @@
       <div class="hero-split-image"></div>
     </section>
 
+    <!-- Marquee Strip -->
+    <section class="marquee" aria-label="Fleet highlights">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item"><i class="ph ph-car-profile"></i> Hatchbacks</span>
+          <span class="marquee-dot"></span>
+          <span class="marquee-item"><i class="ph ph-car"></i> Sedans</span>
+          <span class="marquee-dot"></span>
+          <span class="marquee-item"><i class="ph ph-jeep"></i> SUVs</span>
+          <span class="marquee-dot"></span>
+          <span class="marquee-item"><i class="ph ph-steering-wheel"></i> Luxury</span>
+          <span class="marquee-dot"></span>
+          <span class="marquee-item"><i class="ph ph-lightning"></i> Electric</span>
+          <span class="marquee-dot"></span>
+          <span class="marquee-item"><i class="ph ph-van"></i> 7-Seaters</span>
+          <span class="marquee-dot"></span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item"><i class="ph ph-car-profile"></i> Hatchbacks</span>
+          <span class="marquee-dot"></span>
+          <span class="marquee-item"><i class="ph ph-car"></i> Sedans</span>
+          <span class="marquee-dot"></span>
+          <span class="marquee-item"><i class="ph ph-jeep"></i> SUVs</span>
+          <span class="marquee-dot"></span>
+          <span class="marquee-item"><i class="ph ph-steering-wheel"></i> Luxury</span>
+          <span class="marquee-dot"></span>
+          <span class="marquee-item"><i class="ph ph-lightning"></i> Electric</span>
+          <span class="marquee-dot"></span>
+          <span class="marquee-item"><i class="ph ph-van"></i> 7-Seaters</span>
+          <span class="marquee-dot"></span>
+        </div>
+      </div>
+    </section>
+
     <!-- Rest of the sections reordered for variety -->
-    
+
     <!-- Testimonials / Features -->
     <section class="section">
       <div class="container">
@@ -449,7 +516,7 @@
           <p style="color: var(--text-secondary); font-size: var(--text-sm); margin-bottom: var(--space-4);">Premium self-drive car rental service. Engineered for reliability, built for the open road.</p>
           <div style="display: flex; gap: var(--space-2);">
             <a href="#" class="btn-icon"><i class="ph ph-instagram-logo"></i></a>
-            <a href="#" class="btn-icon"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#" class="btn-icon"><i class="ph ph-x-logo"></i></a>
             <a href="#" class="btn-icon"><i class="ph ph-facebook-logo"></i></a>
           </div>
         </div>
