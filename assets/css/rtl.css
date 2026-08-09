@@ -1,0 +1,76 @@
+/* 
+  DriveGo - RTL Overrides
+  Only include properties that need to be flipped for RTL layout.
+*/
+
+html[dir="rtl"], body.rtl {
+  direction: rtl;
+}
+
+/* Margin and Padding logical properties generally handle RTL out of the box
+   if we use margin-inline-start etc. But if we used standard margin-left, 
+   we flip them here. Since we used standard CSS in some places: */
+
+/* Logo & Nav */
+html[dir="rtl"] .logo-icon, body.rtl .logo-icon {
+  margin-right: 0;
+  margin-left: var(--space-2);
+}
+
+
+
+/* Forms */
+html[dir="rtl"] .form-group, body.rtl .form-group {
+  text-align: right;
+}
+
+/* Footer */
+html[dir="rtl"] .footer h4, body.rtl .footer h4 {
+  text-align: right;
+}
+
+/* Specific icons flip */
+html[dir="rtl"] i.ph-arrow-right, body.rtl i.ph-arrow-right {
+  transform: rotate(180deg);
+}
+
+/* Date picker inputs text alignment */
+html[dir="rtl"] input[type="date"], html[dir="rtl"] input[type="time"],
+body.rtl input[type="date"], body.rtl input[type="time"] {
+  text-align: right;
+}
+
+/* Icons that imply direction */
+html[dir="rtl"] i.ph-arrow-left, body.rtl i.ph-arrow-left {
+  transform: rotate(180deg);
+}
+
+/* Left-aligned blocks inside the new interactive sections */
+html[dir="rtl"] .quote-card h3, html[dir="rtl"] .quote-card h4,
+html[dir="rtl"] .panel-content h3, html[dir="rtl"] .slide-meta,
+body.rtl .quote-card h3, body.rtl .quote-card h4,
+body.rtl .panel-content h3, body.rtl .slide-meta {
+  text-align: right;
+}
+
+/* Range fill grows from the right */
+html[dir="rtl"] .range, body.rtl .range {
+  background: linear-gradient(270deg, var(--accent) 0%, var(--accent) var(--fill, 40%), var(--bg-tertiary) var(--fill, 40%), var(--bg-tertiary) 100%);
+}
+
+/* Vehicle card accent wipe starts from the right edge */
+html[dir="rtl"] .vehicle-card::before, body.rtl .vehicle-card::before {
+  transform-origin: right;
+}
+
+/* Configurator badge sits in the opposite corner */
+html[dir="rtl"] .config-tag, body.rtl .config-tag {
+  left: auto;
+  right: var(--space-6);
+}
+
+/* Hero copy block on home2 mirrors its offset */
+html[dir="rtl"] .hero-split-content > div, body.rtl .hero-split-content > div {
+  margin-left: 10%;
+  margin-right: auto;
+}

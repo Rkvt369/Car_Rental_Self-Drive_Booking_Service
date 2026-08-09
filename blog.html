@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | DriveGo</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: var(--space-8);
+      margin-top: var(--space-8);
+    }
+    .blog-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .blog-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-4px);
+    }
+    .blog-img-wrapper {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+    }
+    .blog-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .blog-card:hover .blog-img-wrapper img {
+      transform: scale(1.05);
+    }
+    .blog-content {
+      padding: var(--space-6);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      margin-bottom: var(--space-3);
+    }
+    .blog-category {
+      background-color: var(--bg-tertiary);
+      color: var(--accent);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .blog-title {
+      font-size: var(--text-xl);
+      margin-bottom: var(--space-3);
+      text-align: left;
+    }
+    html[dir="rtl"] .blog-title, body.rtl .blog-title {
+      text-align: right;
+    }
+    .blog-excerpt {
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+      margin-bottom: var(--space-6);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="ph-fill ph-steering-wheel logo-icon"></i> Drive<span class="logo-accent">Go</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="home2.html" class="nav-link">Home 2</a>
+        <a href="fleet.html" class="nav-link">Fleet</a>
+        <a href="coverage.html" class="nav-link">Coverage Areas</a>
+        <a href="pricing.html" class="nav-link">Pricing</a>
+        <a href="blog.html" class="nav-link active">Blog</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="nav-link">Login</a>
+        <button class="btn-icon theme-toggle" aria-label="Toggle Theme"><i class="ph ph-moon"></i></button>
+        <button class="btn-icon rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        <a href="fleet.html" class="btn btn-primary">Book Now</a>
+      </div>
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-overlay"></div>
+  <div class="drawer">
+    <div class="drawer-header" style="display:flex; justify-content:space-between; align-items:center;">
+      <a href="index.html" class="logo">
+        <i class="ph-fill ph-steering-wheel logo-icon"></i> Drive<span class="logo-accent">Go</span>
+      </a>
+      <button class="btn-icon drawer-close"><i class="ph ph-x"></i></button>
+    </div>
+    <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="home2.html" class="nav-link">Home 2</a>
+        <a href="fleet.html" class="nav-link">Fleet</a>
+        <a href="coverage.html" class="nav-link">Coverage Areas</a>
+        <a href="pricing.html" class="nav-link">Pricing</a>
+        <a href="blog.html" class="nav-link active">Blog</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="login.html" class="nav-link">Login</a>
+    </nav>
+    <div class="nav-actions" style="margin-top:auto;">
+      <div style="display:flex; gap:16px; margin-bottom: 24px; justify-content:center;">
+        <button class="btn-icon theme-toggle"><i class="ph ph-moon"></i></button>
+        <button class="btn-icon rtl-toggle"><i class="ph ph-arrows-left-right"></i></button>
+      </div>
+      <a href="fleet.html" class="btn btn-primary btn-full">Book Now</a>
+    </div>
+  </div>
+
+  <main style="padding-top: 100px; padding-bottom: var(--space-16);">
+    <div class="container">
+      
+      <div style="text-align: center; margin-bottom: var(--space-12);">
+        <h1>DriveGo Journal</h1>
+        <p class="text-subheading">Road trip guides, driving tips, and the latest from our fleet.</p>
+      </div>
+
+      <div class="blog-grid">
+        
+        <!-- Post 1 -->
+        <article class="blog-card">
+          <div class="blog-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80&w=800" alt="Road Trip">
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span class="blog-category">Guides</span>
+              <span><i class="ph ph-calendar"></i> Oct 12, 2026</span>
+            </div>
+            <h3 class="blog-title">The Ultimate West Coast Highway 1 Itinerary</h3>
+            <p class="blog-excerpt">Planning a drive down the iconic Pacific Coast Highway? Here are the must-stop spots, hidden beaches, and the best vehicle to tackle the scenic curves.</p>
+            <a href="blog-single.html" class="btn btn-outline" style="align-self: flex-start; margin-top: auto;">Read More</a>
+          </div>
+        </article>
+
+        <!-- Post 2 -->
+        <article class="blog-card">
+          <div class="blog-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=800" alt="EV Charging">
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span class="blog-category">Electric</span>
+              <span><i class="ph ph-calendar"></i> Sep 28, 2026</span>
+            </div>
+            <h3 class="blog-title">Demystifying EV Rentals: Range Anxiety Solved</h3>
+            <p class="blog-excerpt">Renting an electric vehicle for the first time? We break down how charging works, how to plan your route, and why it's the smoothest drive you'll ever have.</p>
+            <a href="blog-single.html" class="btn btn-outline" style="align-self: flex-start; margin-top: auto;">Read More</a>
+          </div>
+        </article>
+
+        <!-- Post 3 -->
+        <article class="blog-card">
+          <div class="blog-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&q=80&w=800" alt="Winter Driving">
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span class="blog-category">Tips</span>
+              <span><i class="ph ph-calendar"></i> Sep 15, 2026</span>
+            </div>
+            <h3 class="blog-title">Top 5 Tips for Safe Winter Driving</h3>
+            <p class="blog-excerpt">Heading up to the mountains this winter? Ensure your safety with these essential cold-weather driving techniques and find out which SUVs are equipped for snow.</p>
+            <a href="blog-single.html" class="btn btn-outline" style="align-self: flex-start; margin-top: auto;">Read More</a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Pagination -->
+      <div style="display: flex; justify-content: center; gap: var(--space-2); margin-top: var(--space-12);">
+        <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4); background-color: var(--accent); color: #fff; border-color: var(--accent);">1</button>
+        <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4);">2</button>
+        <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4);">3</button>
+        <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4);"><i class="ph ph-caret-right"></i></button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo" style="margin-bottom: var(--space-4);">
+            <i class="ph-fill ph-steering-wheel logo-icon"></i> Drive<span class="logo-accent">Go</span>
+          </a>
+          <p style="color: var(--text-secondary); font-size: var(--text-sm); margin-bottom: var(--space-4);">Premium self-drive car rental service. Engineered for reliability, built for the open road.</p>
+          <div style="display: flex; gap: var(--space-2);">
+            <a href="#" class="btn-icon"><i class="ph ph-instagram-logo"></i></a>
+            <a href="#" class="btn-icon"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#" class="btn-icon"><i class="ph ph-facebook-logo"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="fleet.html">Our Fleet</a>
+            <a href="pricing.html">Pricing & Add-ons</a>
+            <a href="coverage.html">Coverage Areas</a>
+            <a href="blog.html">Travel Blog</a>
+          </div>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <div class="footer-links">
+            <a href="dashboard.html">Customer Dashboard</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="#">FAQ</a>
+            <a href="#">24/7 Roadside Assist</a>
+          </div>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <div class="footer-links">
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Cancellation Policy</a>
+            <a href="#">Rental Agreement</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 DriveGo Car Rentals. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | DriveGo</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-card fade-in-up">
+      <div class="logo">
+        <i class="ph-fill ph-steering-wheel logo-icon"></i> Drive<span class="logo-accent">Go</span>
+      </div>
+      <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">Welcome Back</h2>
+      <p style="color: var(--text-secondary); margin-bottom: var(--space-6); font-size: var(--text-sm);">Log in to manage your bookings and rentals.</p>
+
+      <form action="dashboard.html" method="GET">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-control" name="email" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" name="password" required placeholder="••••••••">
+        </div>
+        <div class="form-group" style="text-align: right;">
+          <a href="#" style="font-size: var(--text-sm); color: var(--accent);">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Login</button>
+      </form>
+
+      <div class="auth-divider">or continue with</div>
+
+      <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+        <button class="btn btn-outline btn-full">
+          <i class="ph-fill ph-google-logo" style="color: #DB4437; font-size: 20px;"></i> Google
+        </button>
+        <button class="btn btn-outline btn-full">
+          <i class="ph-fill ph-apple-logo" style="font-size: 20px;"></i> Apple
+        </button>
+      </div>
+
+      <p style="margin-top: var(--space-6); font-size: var(--text-sm); color: var(--text-secondary);">
+        Don't have an account? <a href="register.html" style="color: var(--text-primary); font-weight: 500;">Register here</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

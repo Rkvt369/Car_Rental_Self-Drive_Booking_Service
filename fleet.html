@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fleet | DriveGo</title>
+  <meta name="description" content="Browse the DriveGo fleet. Filter by category, transmission, and fuel type.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    .fleet-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: var(--space-8);
+      margin-top: var(--space-8);
+    }
+    .filters-sidebar {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--space-6);
+      height: fit-content;
+    }
+    .filter-group {
+      margin-bottom: var(--space-6);
+    }
+    .filter-group h4 {
+      text-align: left;
+      font-size: var(--text-base);
+      margin-bottom: var(--space-3);
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--border-color);
+    }
+    html[dir="rtl"] .filter-group h4, body.rtl .filter-group h4 {
+      text-align: right;
+    }
+    .filter-label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .filter-label input {
+      accent-color: var(--accent);
+    }
+    @media (max-width: 768px) {
+      .fleet-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="ph-fill ph-steering-wheel logo-icon"></i> Drive<span class="logo-accent">Go</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="home2.html" class="nav-link">Home 2</a>
+        <a href="fleet.html" class="nav-link active">Fleet</a>
+        <a href="coverage.html" class="nav-link">Coverage Areas</a>
+        <a href="pricing.html" class="nav-link">Pricing</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="nav-link">Login</a>
+        <button class="btn-icon theme-toggle" aria-label="Toggle Theme"><i class="ph ph-moon"></i></button>
+        <button class="btn-icon rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+        <a href="fleet.html" class="btn btn-primary">Book Now</a>
+      </div>
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-overlay"></div>
+  <div class="drawer">
+    <div class="drawer-header" style="display:flex; justify-content:space-between; align-items:center;">
+      <a href="index.html" class="logo">
+        <i class="ph-fill ph-steering-wheel logo-icon"></i> Drive<span class="logo-accent">Go</span>
+      </a>
+      <button class="btn-icon drawer-close"><i class="ph ph-x"></i></button>
+    </div>
+    <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="home2.html" class="nav-link">Home 2</a>
+        <a href="fleet.html" class="nav-link active">Fleet</a>
+        <a href="coverage.html" class="nav-link">Coverage Areas</a>
+        <a href="pricing.html" class="nav-link">Pricing</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="login.html" class="nav-link">Login</a>
+    </nav>
+    <div class="nav-actions" style="margin-top:auto;">
+      <div style="display:flex; gap:16px; margin-bottom: 24px; justify-content:center;">
+        <button class="btn-icon theme-toggle"><i class="ph ph-moon"></i></button>
+        <button class="btn-icon rtl-toggle"><i class="ph ph-arrows-left-right"></i></button>
+      </div>
+      <a href="fleet.html" class="btn btn-primary btn-full">Book Now</a>
+    </div>
+  </div>
+
+  <main style="padding-top: 80px;">
+    
+    <!-- Page Header -->
+    <section class="section" style="background-color: var(--bg-secondary); padding: var(--space-12) 0;">
+      <div class="container text-center" style="text-align: center;">
+        <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-4);">Our Fleet</h1>
+        <p class="text-subheading">Find the perfect vehicle for your next adventure.</p>
+        
+        <!-- Inline Availability Checker -->
+        <div class="availability-widget" style="max-width: 900px; margin: var(--space-8) auto 0; text-align: left;">
+          <form class="availability-form" action="fleet.html">
+            <div class="form-group">
+              <label class="form-label">Location</label>
+              <select class="form-control" name="location" required>
+                <option value="ny">New York - Downtown</option>
+                <option value="la">Los Angeles - Airport</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Pickup</label>
+              <input type="datetime-local" class="form-control" name="pickup_date" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Return</label>
+              <input type="datetime-local" class="form-control" name="return_date" required>
+            </div>
+            <div class="form-group">
+              <button type="submit" class="btn btn-primary btn-full" style="height: 48px;">
+                Update Search
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fleet Content -->
+    <section class="section">
+      <div class="container fleet-layout">
+        
+        <!-- Filters -->
+        <aside class="filters-sidebar">
+          <div class="filter-group">
+            <h4>Vehicle Category</h4>
+            <label class="filter-label"><input type="checkbox" checked> All</label>
+            <label class="filter-label"><input type="checkbox"> Hatchback</label>
+            <label class="filter-label"><input type="checkbox"> Sedan</label>
+            <label class="filter-label"><input type="checkbox"> SUV</label>
+            <label class="filter-label"><input type="checkbox"> Luxury</label>
+            <label class="filter-label"><input type="checkbox"> Electric</label>
+          </div>
+          <div class="filter-group">
+            <h4>Transmission</h4>
+            <label class="filter-label"><input type="checkbox"> Automatic</label>
+            <label class="filter-label"><input type="checkbox"> Manual</label>
+          </div>
+          <div class="filter-group">
+            <h4>Fuel Type</h4>
+            <label class="filter-label"><input type="checkbox"> Petrol</label>
+            <label class="filter-label"><input type="checkbox"> Diesel</label>
+            <label class="filter-label"><input type="checkbox"> Electric</label>
+          </div>
+          <div class="filter-group">
+            <h4>Price Range</h4>
+            <input type="range" min="1000" max="15000" value="15000" style="width:100%; accent-color: var(--accent);">
+            <div style="display: flex; justify-content: space-between; font-size: var(--text-xs); color: var(--text-secondary); margin-top: var(--space-2);">
+              <span>₹1,000</span>
+              <span>₹15,000+</span>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-full">Reset Filters</button>
+        </aside>
+
+        <!-- Grid -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6);">
+            <p style="font-weight: 500;">Showing 12 vehicles</p>
+            <select class="form-control" style="width: auto; padding: var(--space-2) var(--space-4);">
+              <option>Sort by: Recommended</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+            </select>
+          </div>
+
+          <div class="vehicle-grid">
+            <!-- Card 1 -->
+            <div class="vehicle-card">
+              <div class="vehicle-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&q=80&w=600" alt="Hatchback">
+              </div>
+              <span class="vehicle-category">Hatchback</span>
+              <h3>Urban Agile</h3>
+              <div class="vehicle-specs">
+                <div class="spec-item"><i class="ph ph-users"></i> 4 Seats</div>
+                <div class="spec-item"><i class="ph ph-engine"></i> Auto</div>
+                <div class="spec-item"><i class="ph ph-gas-pump"></i> Petrol</div>
+              </div>
+              <div class="price-row">
+                <span class="price-display">₹1,499</span><span class="price-period">/day</span>
+              </div>
+              <div style="display:flex; gap:8px; width:100%;">
+                <a href="vehicle-single.html" class="btn btn-outline" style="flex:1;">Details</a>
+                <a href="dashboard.html" class="btn btn-primary" style="flex:1;">Book</a>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="vehicle-card">
+              <div class="vehicle-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=600" alt="Sedan">
+              </div>
+              <span class="vehicle-category">Sedan</span>
+              <h3>Executive Comfort</h3>
+              <div class="vehicle-specs">
+                <div class="spec-item"><i class="ph ph-users"></i> 5 Seats</div>
+                <div class="spec-item"><i class="ph ph-engine"></i> Auto</div>
+                <div class="spec-item"><i class="ph ph-suitcase"></i> 2 Bags</div>
+              </div>
+              <div class="price-row">
+                <span class="price-display">₹2,299</span><span class="price-period">/day</span>
+              </div>
+              <div style="display:flex; gap:8px; width:100%;">
+                <a href="vehicle-single.html" class="btn btn-outline" style="flex:1;">Details</a>
+                <a href="dashboard.html" class="btn btn-primary" style="flex:1;">Book</a>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="vehicle-card">
+              <div class="vehicle-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&q=80&w=600" alt="SUV">
+              </div>
+              <span class="vehicle-category">SUV</span>
+              <h3>Terrain Command</h3>
+              <div class="vehicle-specs">
+                <div class="spec-item"><i class="ph ph-users"></i> 7 Seats</div>
+                <div class="spec-item"><i class="ph ph-engine"></i> Auto</div>
+                <div class="spec-item"><i class="ph ph-gas-pump"></i> Diesel</div>
+              </div>
+              <div class="price-row">
+                <span class="price-display">₹3,499</span><span class="price-period">/day</span>
+              </div>
+              <div style="display:flex; gap:8px; width:100%;">
+                <a href="vehicle-single.html" class="btn btn-outline" style="flex:1;">Details</a>
+                <a href="dashboard.html" class="btn btn-primary" style="flex:1;">Book</a>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="vehicle-card">
+              <div class="vehicle-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&q=80&w=600" alt="Luxury Car">
+              </div>
+              <span class="vehicle-category">Luxury</span>
+              <h3>Performance Elite</h3>
+              <div class="vehicle-specs">
+                <div class="spec-item"><i class="ph ph-users"></i> 2 Seats</div>
+                <div class="spec-item"><i class="ph ph-engine"></i> Auto</div>
+                <div class="spec-item"><i class="ph ph-lightning"></i> Electric</div>
+              </div>
+              <div class="price-row">
+                <span class="price-display">₹8,999</span><span class="price-period">/day</span>
+              </div>
+              <div style="display:flex; gap:8px; width:100%;">
+                <a href="vehicle-single.html" class="btn btn-outline" style="flex:1;">Details</a>
+                <a href="dashboard.html" class="btn btn-primary" style="flex:1;">Book</a>
+              </div>
+            </div>
+            
+            <!-- Card 5 -->
+            <div class="vehicle-card">
+              <div class="vehicle-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&q=80&w=600" alt="Van">
+              </div>
+              <span class="vehicle-category">Van</span>
+              <h3>Group Cruiser</h3>
+              <div class="vehicle-specs">
+                <div class="spec-item"><i class="ph ph-users"></i> 9 Seats</div>
+                <div class="spec-item"><i class="ph ph-engine"></i> Manual</div>
+                <div class="spec-item"><i class="ph ph-gas-pump"></i> Diesel</div>
+              </div>
+              <div class="price-row">
+                <span class="price-display">₹4,199</span><span class="price-period">/day</span>
+              </div>
+              <div style="display:flex; gap:8px; width:100%;">
+                <a href="vehicle-single.html" class="btn btn-outline" style="flex:1;">Details</a>
+                <a href="dashboard.html" class="btn btn-primary" style="flex:1;">Book</a>
+              </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="vehicle-card">
+              <div class="vehicle-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&q=80&w=600" alt="Electric">
+              </div>
+              <span class="vehicle-category">Electric</span>
+              <h3>Eco Charge</h3>
+              <div class="vehicle-specs">
+                <div class="spec-item"><i class="ph ph-users"></i> 5 Seats</div>
+                <div class="spec-item"><i class="ph ph-engine"></i> Auto</div>
+                <div class="spec-item"><i class="ph ph-lightning"></i> Electric</div>
+              </div>
+              <div class="price-row">
+                <span class="price-display">₹5,999</span><span class="price-period">/day</span>
+              </div>
+              <div style="display:flex; gap:8px; width:100%;">
+                <a href="vehicle-single.html" class="btn btn-outline" style="flex:1;">Details</a>
+                <a href="dashboard.html" class="btn btn-primary" style="flex:1;">Book</a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Pagination -->
+          <div style="display: flex; justify-content: center; gap: var(--space-2); margin-top: var(--space-12);">
+            <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4);">1</button>
+            <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4); background-color: var(--accent); color: #fff; border-color: var(--accent);">2</button>
+            <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4);">3</button>
+            <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4);"><i class="ph ph-caret-right"></i></button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo" style="margin-bottom: var(--space-4);">
+            <i class="ph-fill ph-steering-wheel logo-icon"></i> Drive<span class="logo-accent">Go</span>
+          </a>
+          <p style="color: var(--text-secondary); font-size: var(--text-sm); margin-bottom: var(--space-4);">Premium self-drive car rental service. Engineered for reliability, built for the open road.</p>
+          <div style="display: flex; gap: var(--space-2);">
+            <a href="#" class="btn-icon"><i class="ph ph-instagram-logo"></i></a>
+            <a href="#" class="btn-icon"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#" class="btn-icon"><i class="ph ph-facebook-logo"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="fleet.html">Our Fleet</a>
+            <a href="pricing.html">Pricing & Add-ons</a>
+            <a href="coverage.html">Coverage Areas</a>
+            <a href="blog.html">Travel Blog</a>
+          </div>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <div class="footer-links">
+            <a href="dashboard.html">Customer Dashboard</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="#">FAQ</a>
+            <a href="#">24/7 Roadside Assist</a>
+          </div>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <div class="footer-links">
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Cancellation Policy</a>
+            <a href="#">Rental Agreement</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 DriveGo Car Rentals. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/availability.js"></script>
+</body>
+</html>
