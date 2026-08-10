@@ -491,15 +491,31 @@ h4 { font-size: clamp(var(--text-xl), 2vw, var(--text-2xl)); font-weight: 500; }
 }
 
 .btn-icon {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   color: var(--text-primary);
+  font-size: 22px;
   border: 1px solid transparent;
   transition: var(--transition);
+}
+
+/* Header toggles read as controls rather than bare glyphs */
+.nav-actions .theme-toggle,
+.nav-actions .rtl-toggle {
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-color);
+  font-size: 23px;
+}
+
+.nav-actions .theme-toggle:hover,
+.nav-actions .rtl-toggle:hover {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .btn-icon:hover {
@@ -637,8 +653,8 @@ html[dir="rtl"] .drawer.active, body.rtl .drawer.active {
   }
 
   .drawer .nav-actions .btn-icon {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
   }
 }
 
@@ -1871,6 +1887,7 @@ body.rtl .dashboard-table th, body.rtl .dashboard-table td {
   .dashboard-header .nav-actions .btn-icon {
     width: 36px;
     height: 36px;
+    font-size: 19px;
   }
 
   .dashboard-brand {
@@ -2487,6 +2504,35 @@ body.rtl .btn-cta:hover i {
   .cta-points {
     gap: var(--space-2) var(--space-4);
     font-size: var(--text-xs);
+  }
+}
+
+/* Stack the points as a left-aligned list so the icons form one column
+   instead of each line centring on its own width. */
+@media (max-width: 480px) {
+  .cta-points {
+    flex-direction: column;
+    align-items: flex-start;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+    text-align: left;
+  }
+
+  html[dir="rtl"] .cta-points, body.rtl .cta-points {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .cta-points span {
+    align-items: flex-start;
+  }
+
+  .cta-points i {
+    flex-shrink: 0;
+    margin-top: 1px;
   }
 }
 
