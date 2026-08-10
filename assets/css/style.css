@@ -3169,6 +3169,13 @@ body.rtl .btn-cta:hover i {
   margin-top: var(--space-12);
 }
 
+/* Tablet: an even 2 x 2 instead of 3 + 1 */
+@media (min-width: 481px) and (max-width: 900px) {
+  .stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .stat-cell {
   text-align: center;
   padding: var(--space-6);
