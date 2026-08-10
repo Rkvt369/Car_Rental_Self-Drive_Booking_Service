@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us | DriveGo</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/rtl.css">
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -15,13 +16,44 @@
       margin-top: var(--space-12);
     }
     .contact-info-card {
+      position: relative;
+      overflow: hidden;
       background-color: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: var(--radius);
       padding: var(--space-6);
       margin-bottom: var(--space-6);
       display: flex;
-      gap: var(--space-4);
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-3);
+      transition: transform 0.3s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    /* Accent bar wipes across the top edge on hover */
+    .contact-info-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--ease-out);
+    }
+    html[dir="rtl"] .contact-info-card::before,
+    body.rtl .contact-info-card::before {
+      transform-origin: right;
+    }
+    .contact-info-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .contact-info-card:hover::before {
+      transform: scaleX(1);
     }
     .contact-info-icon {
       font-size: 24px;
@@ -34,27 +66,128 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: background 0.3s ease, color 0.3s ease, transform 0.35s var(--ease-out);
+    }
+    .contact-info-card:hover .contact-info-icon {
+      background: var(--gradient-accent);
+      color: #FFFFFF;
+      transform: translateY(-2px) scale(1.08);
+      box-shadow: var(--shadow-glow);
     }
     .contact-info-card h4 {
-      text-align: left;
+      transition: color 0.3s ease;
+    }
+    .contact-info-card:hover h4 {
+      color: var(--accent);
+    }
+    .contact-info-card h4 {
+      text-align: center;
       margin-bottom: var(--space-1);
     }
-    html[dir="rtl"] .contact-info-card h4, body.rtl .contact-info-card h4 {
-      text-align: right;
+    /* ---------- Headquarters map ---------- */
+    .hq-section {
+      padding-top: var(--space-16);
+      padding-bottom: var(--space-8);
     }
-    .map-container {
+    .hq-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: var(--space-8);
+    }
+    .hq-head p {
+      color: var(--text-secondary);
+      max-width: 560px;
+    }
+    .hq-map {
+      position: relative;
       width: 100%;
-      height: 300px;
+      height: 460px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
       background-color: var(--bg-tertiary);
+      box-shadow: var(--shadow);
+    }
+    .hq-map iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: saturate(0.8) contrast(1.02);
+    }
+    /* OSM ships light tiles only, so invert them for the dark theme */
+    [data-theme="dark"] .hq-map iframe {
+      filter: invert(1) hue-rotate(180deg) saturate(0.6) brightness(0.92);
+    }
+    .hq-card {
+      position: absolute;
+      top: var(--space-6);
+      left: var(--space-6);
+      max-width: 300px;
+      display: flex;
+      gap: var(--space-4);
+      padding: var(--space-4);
       border-radius: var(--radius);
-      margin-top: var(--space-8);
+      border: 1px solid var(--border-color);
+      background-color: var(--card-glass);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      box-shadow: var(--shadow);
+      text-align: left;
+    }
+    .hq-card-icon {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 20px;
+    }
+    .hq-card strong {
+      display: block;
+      font-family: var(--font-heading);
+      margin-bottom: var(--space-1);
+    }
+    .hq-card span {
+      display: block;
+      font-size: var(--text-sm);
       color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .hq-card a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      margin-top: var(--space-3);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .hq-card a:hover {
+      color: var(--accent-hover);
+    }
+    @media (max-width: 560px) {
+      .hq-map {
+        height: 380px;
+      }
+      .hq-card {
+        top: auto;
+        bottom: var(--space-4);
+        left: var(--space-4);
+        right: var(--space-4);
+        max-width: none;
+      }
     }
     .social-links {
       display: flex;
+      justify-content: center;
       gap: var(--space-4);
       margin-top: var(--space-6);
     }
@@ -79,21 +212,22 @@
         gap: var(--space-8);
       }
     }
+    /* Two fields side by side, collapsing on narrow screens */
+    .form-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+    @media (max-width: 560px) {
+      .form-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+    }
     /* Ensure no overflow on 360px */
     @media (max-width: 360px) {
       .container {
         padding: 0 var(--space-2);
-      }
-      .contact-info-card {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-      }
-      .contact-info-card h4 {
-        text-align: center;
-      }
-      html[dir="rtl"] .contact-info-card h4, body.rtl .contact-info-card h4 {
-        text-align: center;
       }
     }
   </style>
@@ -155,13 +289,16 @@
     </div>
   </div>
 
-  <main style="padding-top: 100px; padding-bottom: var(--space-16);">
-    <div class="container">
-      
-      <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+  <main style="padding-top: 80px; padding-bottom: var(--space-16);">
+
+    <section class="page-hero">
+      <div class="container">
         <h1>Contact Support</h1>
         <p class="text-subheading">Need assistance with a booking, extension, or account issue? We're here 24/7.</p>
       </div>
+    </section>
+
+    <div class="container">
 
       <div class="contact-layout">
         
@@ -179,6 +316,16 @@
               <div class="form-group">
                 <label class="form-label">Email Address</label>
                 <input type="email" class="form-control" name="email" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" class="form-control" name="phone" placeholder="+1 (800) 555-0199">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Booking Reference</label>
+                  <input type="text" class="form-control" name="booking_ref" placeholder="Optional">
+                </div>
               </div>
               <div class="form-group">
                 <label class="form-label">Subject</label>
@@ -244,19 +391,39 @@
             <a href="#"><i class="ph-fill ph-linkedin-logo"></i></a>
           </div>
 
-          <!-- Google Maps Iframe Placeholder -->
-          <div class="map-container">
-            <div style="text-align: center;">
-              <i class="ph ph-map-trifold" style="font-size: 32px; margin-bottom: var(--space-2);"></i>
-              <p style="font-size: var(--text-sm);">[ Google Maps iframe Placeholder ]</p>
-            </div>
-          </div>
-
         </div>
 
       </div>
 
     </div>
+
+    <!-- Headquarters Map -->
+    <section class="section hq-section">
+      <div class="container">
+        <div class="hq-head">
+          <span class="eyebrow">Visit us</span>
+          <h2>Find Our Headquarters</h2>
+          <p>100 Wall Street, Floor 14, New York, NY 10005 &mdash; two minutes from Wall Street station.</p>
+        </div>
+
+        <div class="hq-map">
+          <iframe
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-74.0140%2C40.7020%2C-74.0020%2C40.7080&amp;layer=mapnik&amp;marker=40.7050%2C-74.0080"
+            title="Map showing the DriveGo headquarters at 100 Wall Street, New York"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+          <div class="hq-card">
+            <div class="hq-card-icon"><i class="ph-fill ph-buildings"></i></div>
+            <div>
+              <strong>DriveGo Headquarters</strong>
+              <span>100 Wall Street, Floor 14<br>New York, NY 10005</span>
+              <a href="https://www.openstreetmap.org/?mlat=40.7050&amp;mlon=-74.0080#map=17/40.7050/-74.0080"
+                 target="_blank" rel="noopener">Open in Maps <i class="ph ph-arrow-up-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->

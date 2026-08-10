@@ -4,85 +4,125 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Register | DriveGo</title>
+  <meta name="description" content="Create a DriveGo account and unlock premium self-drive rentals across 26 cities.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/rtl.css">
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 <body>
   <div class="auth-wrapper">
-    <div class="auth-card fade-in-up">
-      <div class="logo">
-        <i class="ph-fill ph-steering-wheel logo-icon"></i> Drive<span class="logo-accent">Go</span>
-      </div>
-      <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">Create Account</h2>
-      <p style="color: var(--text-secondary); margin-bottom: var(--space-6); font-size: var(--text-sm);">Join DriveGo and unlock premium rentals.</p>
+    <div class="auth-actions">
+      <button class="btn-icon theme-toggle" aria-label="Toggle Theme"><i class="ph ph-moon"></i></button>
+      <button class="btn-icon rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+    </div>
 
-      <form action="dashboard.html" method="GET" onsubmit="return validateRegister(this)">
+    <div class="auth-card fade-in-up">
+      <a href="index.html" class="logo">
+        <i class="ph-fill ph-steering-wheel logo-icon"></i> Drive<span class="logo-accent">Go</span>
+      </a>
+
+      <h1 class="auth-title">Create an Account</h1>
+      <p class="auth-sub">Join the drivers who take the wheel on their own terms.</p>
+
+      <form class="auth-form" action="dashboard.html" method="GET" onsubmit="return validateRegister(this)">
         <div class="form-group">
-          <label class="form-label">Full Name</label>
-          <input type="text" class="form-control" name="name" required placeholder="John Doe">
+          <label class="form-label" for="reg-name">Full Name</label>
+          <input type="text" class="form-control" id="reg-name" name="name" required
+                 autocomplete="name" placeholder="As printed on your licence">
         </div>
+
         <div class="form-group">
-          <label class="form-label">Email Address</label>
-          <input type="email" class="form-control" name="email" required placeholder="you@example.com">
+          <label class="form-label" for="reg-email">Email Address</label>
+          <input type="email" class="form-control" id="reg-email" name="email" required
+                 autocomplete="email" placeholder="you@example.com">
         </div>
+
         <div class="form-group">
-          <label class="form-label">Phone Number</label>
-          <input type="tel" class="form-control" name="phone" required placeholder="+1 234 567 8900">
+          <label class="form-label" for="reg-phone">Phone Number</label>
+          <input type="tel" class="form-control" id="reg-phone" name="phone" required
+                 autocomplete="tel" placeholder="+91 98765 43210">
         </div>
+
         <div class="form-group">
-          <label class="form-label">Driving License Number</label>
-          <input type="text" class="form-control" name="license" required placeholder="Required for booking">
+          <label class="form-label" for="reg-license">Driving Licence Number</label>
+          <input type="text" class="form-control" id="reg-license" name="license" required
+                 placeholder="Required to collect a vehicle">
         </div>
+
         <div class="form-group">
-          <label class="form-label">Password</label>
-          <input type="password" class="form-control" name="password" id="reg-password" required minlength="8" placeholder="Min. 8 characters">
+          <label class="form-label" for="reg-password">Password</label>
+          <div class="password-field">
+            <input type="password" class="form-control" id="reg-password" name="password" required
+                   minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+            <button type="button" class="password-toggle" data-target="reg-password" aria-label="Show password">
+              <i class="ph ph-eye"></i>
+            </button>
+          </div>
         </div>
+
         <div class="form-group">
-          <label class="form-label">Confirm Password</label>
-          <input type="password" class="form-control" name="confirm_password" id="reg-confirm" required>
+          <label class="form-label" for="reg-confirm">Confirm Password</label>
+          <div class="password-field">
+            <input type="password" class="form-control" id="reg-confirm" name="confirm_password" required
+                   autocomplete="new-password" placeholder="Re-enter your password">
+            <button type="button" class="password-toggle" data-target="reg-confirm" aria-label="Show password">
+              <i class="ph ph-eye"></i>
+            </button>
+          </div>
           <span class="form-error" id="pass-error">Passwords do not match.</span>
         </div>
-        
-        <div class="form-group" style="display: flex; gap: var(--space-2); align-items: flex-start; margin-top: var(--space-4);">
-          <input type="checkbox" id="terms" required style="margin-top: 4px;">
-          <label for="terms" style="font-size: var(--text-xs); color: var(--text-secondary); text-align: left;">
-            I accept the <a href="#" style="color: var(--accent);">Terms & Conditions</a> and <a href="#" style="color: var(--accent);">Privacy Policy</a>.
-          </label>
-        </div>
 
-        <button type="submit" class="btn btn-primary btn-full">Register</button>
+        <label class="auth-consent">
+          <input type="checkbox" id="terms" name="terms" required>
+          <span>I agree to the <a href="#" class="auth-link">Terms &amp; Conditions</a> and the <a href="#" class="auth-link">Privacy Policy</a>.</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-full btn-auth">Create Account</button>
       </form>
 
-      <div class="auth-divider">or continue with</div>
+      <div class="auth-divider">or register with</div>
 
-      <div style="display: flex; flex-direction: column; gap: var(--space-3);">
-        <button class="btn btn-outline btn-full">
-          <i class="ph-fill ph-google-logo" style="color: #DB4437; font-size: 20px;"></i> Google
+      <div class="auth-socials">
+        <button type="button" class="btn btn-outline btn-full btn-social">
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.28-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.55 10.78l7.98-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          Continue with Google
         </button>
-        <button class="btn btn-outline btn-full">
-          <i class="ph-fill ph-apple-logo" style="font-size: 20px;"></i> Apple
+        <button type="button" class="btn btn-outline btn-full btn-social">
+          <svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+          </svg>
+          Continue with Apple
         </button>
       </div>
 
-      <p style="margin-top: var(--space-6); font-size: var(--text-sm); color: var(--text-secondary);">
-        Already have an account? <a href="login.html" style="color: var(--text-primary); font-weight: 500;">Login here</a>
+      <p class="auth-foot">
+        Already have an account? <a href="login.html" class="auth-link">Login here</a>
       </p>
     </div>
+
+    <a href="index.html" class="auth-back"><i class="ph ph-arrow-left"></i> Back to DriveGo</a>
   </div>
 
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
   <script>
     function validateRegister(form) {
-      const pass = document.getElementById('reg-password').value;
-      const confirm = document.getElementById('reg-confirm').value;
-      const confirmInput = document.getElementById('reg-confirm');
-      
-      if (pass !== confirm) {
-        confirmInput.classList.add('is-invalid');
+      const pass = document.getElementById('reg-password');
+      const confirm = document.getElementById('reg-confirm');
+
+      if (pass.value !== confirm.value) {
+        confirm.classList.add('is-invalid');
+        confirm.focus();
         return false;
       }
-      
-      confirmInput.classList.remove('is-invalid');
+
+      confirm.classList.remove('is-invalid');
       return true;
     }
   </script>

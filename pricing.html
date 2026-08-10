@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pricing & Policies | DriveGo</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/rtl.css">
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -59,6 +60,184 @@
       align-items: center;
       justify-content: center;
       border-radius: var(--radius);
+      flex-shrink: 0;
+      transition: background 0.3s ease, color 0.3s ease, transform 0.35s var(--ease-out);
+    }
+
+    /* ---------- Hover states ---------- */
+
+    /* Rate table: tint the row and raise an accent marker on the category cell */
+    .pricing-table tbody tr {
+      transition: background-color 0.25s ease;
+    }
+    .pricing-table tbody tr:hover {
+      background-color: var(--accent-soft);
+    }
+    .pricing-table tbody td:first-child {
+      position: relative;
+    }
+    .pricing-table tbody td:first-child::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--gradient-accent);
+      transform: scaleY(0);
+      transition: transform 0.25s var(--ease-out);
+    }
+    html[dir="rtl"] .pricing-table tbody td:first-child::before,
+    body.rtl .pricing-table tbody td:first-child::before {
+      left: auto;
+      right: 0;
+    }
+    .pricing-table tbody tr:hover td:first-child::before {
+      transform: scaleY(1);
+    }
+    .pricing-table tbody tr:hover td:first-child {
+      color: var(--accent);
+    }
+
+    /* Add-on cards: lift, accent the border, and flip the icon to solid accent */
+    .addon-card {
+      transition: transform 0.3s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .addon-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .addon-card:hover .addon-icon {
+      background: var(--gradient-accent);
+      color: #FFFFFF;
+      transform: rotate(-5deg) scale(1.06);
+    }
+    .addon-price {
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.3s ease, transform 0.3s var(--ease-out);
+    }
+    .addon-card:hover .addon-price {
+      color: var(--accent);
+      transform: scale(1.06);
+    }
+
+    /* Policy blocks become cards so they can respond too */
+    .policy-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: var(--space-6);
+      transition: transform 0.3s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .policy-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .policy-card h4 i {
+      display: inline-block;
+      transition: transform 0.35s var(--ease-out);
+    }
+    .policy-card:hover h4 i {
+      transform: scale(1.15) translateY(-2px);
+    }
+
+    /* Agreement download strip */
+    /* The info block grows to push the button right on one line; once the
+       button wraps to its own row, centring takes over. */
+    .agreement-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: var(--space-6);
+      margin-top: var(--space-8);
+      padding: var(--space-6);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      background-color: var(--card-bg);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .agreement-bar:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .agreement-info {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      flex: 1 1 340px;
+      min-width: 0;
+    }
+    .agreement-icon {
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 30px;
+      transition: background 0.3s ease, color 0.3s ease, transform 0.35s var(--ease-out);
+    }
+    .agreement-bar:hover .agreement-icon {
+      background: var(--gradient-accent);
+      color: #FFFFFF;
+      transform: rotate(-5deg) scale(1.06);
+    }
+    .agreement-info strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: var(--text-lg);
+      margin-bottom: 2px;
+    }
+    .agreement-info span {
+      display: block;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+    .agreement-bar .btn i {
+      transition: transform 0.35s var(--ease-out);
+    }
+    .agreement-bar:hover .btn i {
+      transform: translateY(2px);
+    }
+    @media (max-width: 560px) {
+      .agreement-bar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: var(--space-4);
+        padding: var(--space-6) var(--space-4);
+      }
+      /* Basis becomes height in a column, so reset it or the block goes 340px tall */
+      .agreement-info {
+        flex: 0 0 auto;
+        flex-direction: column;
+        gap: var(--space-3);
+        text-align: center;
+      }
+      .agreement-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 26px;
+      }
+      .agreement-info strong {
+        font-size: var(--text-base);
+      }
+      .agreement-info span {
+        font-size: var(--text-xs);
+        max-width: 34ch;
+        margin-inline: auto;
+      }
+      .agreement-bar .btn {
+        width: 100%;
+        height: 48px;
+      }
     }
   </style>
 </head>
@@ -119,16 +298,20 @@
     </div>
   </div>
 
-  <main style="padding-top: 100px; padding-bottom: var(--space-16);">
-    <div class="container">
-      <div style="text-align: center; margin-bottom: var(--space-12);">
+  <main style="padding-top: 80px; padding-bottom: var(--space-16);">
+
+    <section class="page-hero">
+      <div class="container">
         <h1>Transparent Pricing</h1>
         <p class="text-subheading">No hidden fees, no surprises. Just straightforward rates for premium vehicles.</p>
       </div>
+    </section>
+
+    <div class="container">
 
       <!-- Base Rates Table -->
       <h2 style="text-align: left; margin-bottom: var(--space-6);">Vehicle Category Rates</h2>
-      <div style="overflow-x: auto;">
+      <div class="table-scroll">
         <table class="pricing-table">
           <thead>
             <tr>
@@ -197,7 +380,7 @@
               <p style="font-size: var(--text-sm); color: var(--text-secondary);">Infant, toddler, or booster seats.</p>
             </div>
           </div>
-          <div style="font-weight: 600;">₹200 <span style="font-size: var(--text-xs); color: var(--text-secondary); font-weight: 400;">/day</span></div>
+          <div class="addon-price">₹200 <span style="font-size: var(--text-xs); color: var(--text-secondary); font-weight: 400;">/day</span></div>
         </div>
         <div class="addon-card">
           <div class="addon-info">
@@ -207,7 +390,7 @@
               <p style="font-size: var(--text-sm); color: var(--text-secondary);">Garmin or equivalent device.</p>
             </div>
           </div>
-          <div style="font-weight: 600;">₹150 <span style="font-size: var(--text-xs); color: var(--text-secondary); font-weight: 400;">/day</span></div>
+          <div class="addon-price">₹150 <span style="font-size: var(--text-xs); color: var(--text-secondary); font-weight: 400;">/day</span></div>
         </div>
         <div class="addon-card">
           <div class="addon-info">
@@ -217,7 +400,7 @@
               <p style="font-size: var(--text-sm); color: var(--text-secondary);">Share the driving duties.</p>
             </div>
           </div>
-          <div style="font-weight: 600;">₹300 <span style="font-size: var(--text-xs); color: var(--text-secondary); font-weight: 400;">/day</span></div>
+          <div class="addon-price">₹300 <span style="font-size: var(--text-xs); color: var(--text-secondary); font-weight: 400;">/day</span></div>
         </div>
         <div class="addon-card">
           <div class="addon-info">
@@ -227,14 +410,34 @@
               <p style="font-size: var(--text-sm); color: var(--text-secondary);">Complete peace of mind coverage.</p>
             </div>
           </div>
-          <div style="font-weight: 600;">₹500 <span style="font-size: var(--text-xs); color: var(--text-secondary); font-weight: 400;">/day</span></div>
+          <div class="addon-price">₹500 <span style="font-size: var(--text-xs); color: var(--text-secondary); font-weight: 400;">/day</span></div>
+        </div>
+        <div class="addon-card">
+          <div class="addon-info">
+            <div class="addon-icon"><i class="ph ph-suitcase-rolling"></i></div>
+            <div>
+              <h4 style="text-align: left; margin-bottom: 0;">Roof Cargo Carrier</h4>
+              <p style="font-size: var(--text-sm); color: var(--text-secondary);">Extra luggage space for long trips.</p>
+            </div>
+          </div>
+          <div class="addon-price">₹250 <span style="font-size: var(--text-xs); color: var(--text-secondary); font-weight: 400;">/day</span></div>
+        </div>
+        <div class="addon-card">
+          <div class="addon-info">
+            <div class="addon-icon"><i class="ph ph-ticket"></i></div>
+            <div>
+              <h4 style="text-align: left; margin-bottom: 0;">FASTag Toll Pass</h4>
+              <p style="font-size: var(--text-sm); color: var(--text-secondary);">Skip the queue at every toll plaza.</p>
+            </div>
+          </div>
+          <div class="addon-price">₹100 <span style="font-size: var(--text-xs); color: var(--text-secondary); font-weight: 400;">/day</span></div>
         </div>
       </div>
 
       <!-- Policies -->
       <h2 style="text-align: left; margin-top: var(--space-12); margin-bottom: var(--space-6);">Policies & Deposits</h2>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-8);">
-        <div>
+        <div class="policy-card">
           <h4 style="text-align: left;"><i class="ph ph-credit-card" style="color: var(--accent);"></i> Security Deposit</h4>
           <p style="color: var(--text-secondary); margin-bottom: var(--space-4);">A refundable security deposit is required at the time of pickup. This amount is pre-authorized on your credit card.</p>
           <ul style="color: var(--text-secondary); padding-left: var(--space-4);">
@@ -243,12 +446,12 @@
             <li>Electric & Luxury: ₹25,000</li>
           </ul>
         </div>
-        <div>
+        <div class="policy-card">
           <h4 style="text-align: left;"><i class="ph ph-gas-pump" style="color: var(--accent);"></i> Fuel Policy</h4>
           <p style="color: var(--text-secondary); margin-bottom: var(--space-4);">We operate on a <strong>Full to Full</strong> policy. The vehicle will be provided with a full tank of fuel. You must return it with a full tank.</p>
           <p style="color: var(--text-secondary);">If the car is returned with less fuel, the missing fuel will be charged at current market rates plus a ₹500 refuelling convenience fee.</p>
         </div>
-        <div>
+        <div class="policy-card">
           <h4 style="text-align: left;"><i class="ph ph-gauge" style="color: var(--accent);"></i> Mileage Limits</h4>
           <p style="color: var(--text-secondary); margin-bottom: var(--space-4);">Most of our rentals come with a daily mileage limit to ensure fleet longevity. Excess kilometers are charged nominally.</p>
           <ul style="color: var(--text-secondary); padding-left: var(--space-4);">
@@ -256,6 +459,21 @@
             <li>Excess Charge: ₹10 to ₹25 per km depending on the vehicle category.</li>
           </ul>
         </div>
+      </div>
+
+      <!-- Agreement download -->
+      <div class="agreement-bar">
+        <div class="agreement-info">
+          <div class="agreement-icon"><i class="ph ph-file-text"></i></div>
+          <div>
+            <strong>Rental Agreement</strong>
+            <span>Every clause in full — deposits, fuel, mileage, insurance and liability. Worth a read before you
+              book.</span>
+          </div>
+        </div>
+        <a href="assets/docs/drivego-rental-agreement.pdf" class="btn btn-primary" download>
+          <i class="ph ph-download-simple"></i> Download Agreement
+        </a>
       </div>
 
     </div>

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Customer Dashboard | DriveGo</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/rtl.css">
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -11,26 +12,31 @@
 <body>
 
   <!-- Navigation -->
-  <header class="header">
+  <header class="header dashboard-header">
     <div class="container nav-container" style="max-width: 100%; padding: 0 var(--space-8);">
-      <a href="index.html" class="logo">
-        <i class="ph-fill ph-steering-wheel logo-icon"></i> Drive<span class="logo-accent">Go</span>
-      </a>
+      <div class="dashboard-brand">
+        <button class="btn-icon dashboard-menu-toggle" aria-label="Toggle menu" aria-expanded="false"
+          aria-controls="dashboardSidebar">
+          <i class="ph ph-list"></i>
+        </button>
+        <a href="index.html" class="logo">
+          <i class="ph-fill ph-steering-wheel logo-icon"></i> Drive<span class="logo-accent">Go</span>
+        </a>
+      </div>
       <div class="nav-actions">
-        <span style="font-weight: 500; margin-right: var(--space-4);">Hello, John</span>
         <button class="btn-icon theme-toggle" aria-label="Toggle Theme"><i class="ph ph-moon"></i></button>
         <button class="btn-icon rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
-      </div>
-      <div class="hamburger">
-        <span></span><span></span><span></span>
+        <a href="#" class="btn-icon nav-avatar" data-target="profile-documents" aria-label="Profile and documents"><i class="ph ph-user-circle"></i></a>
       </div>
     </div>
   </header>
 
+  <div class="dashboard-overlay"></div>
+
   <div class="dashboard-layout">
-    
+
     <!-- Sidebar -->
-    <aside class="dashboard-sidebar">
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
       <a href="#" class="dashboard-nav-link active" data-target="overview">
         <i class="ph ph-squares-four"></i> Overview
       </a>
@@ -55,7 +61,7 @@
       <a href="#" class="dashboard-nav-link" data-target="settings">
         <i class="ph ph-gear"></i> Settings
       </a>
-      <a href="index.html" class="dashboard-nav-link" style="margin-top: auto;">
+      <a href="index.html" class="dashboard-nav-link dashboard-nav-logout">
         <i class="ph ph-sign-out"></i> Logout
       </a>
     </aside>
@@ -65,8 +71,28 @@
       
       <!-- Overview Pane -->
       <div id="overview" class="dashboard-pane active">
+
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+          <div class="welcome-copy">
+            <span class="welcome-eyebrow"><i class="ph-fill ph-hand-waving"></i> Welcome back</span>
+            <h2>Hello, John</h2>
+            <p>Your Urban Agile is booked for Oct 15 in New York &mdash; Downtown. Everything is set for pickup.</p>
+            <div class="welcome-actions">
+              <a href="#" class="btn btn-cta" data-target="active-bookings">View Booking <i
+                  class="ph ph-arrow-right"></i></a>
+              <a href="fleet.html" class="btn btn-cta-ghost">Book Another Car</a>
+            </div>
+          </div>
+          <div class="welcome-aside">
+            <i class="ph-fill ph-steering-wheel"></i>
+            <span class="welcome-aside-value">1,250</span>
+            <span class="welcome-aside-label">Reward points</span>
+          </div>
+        </div>
+
         <h2 style="text-align: left; margin-bottom: var(--space-6);">Dashboard Overview</h2>
-        
+
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-icon"><i class="ph ph-car-profile"></i></div>
@@ -108,7 +134,7 @@
       <div id="active-bookings" class="dashboard-pane">
         <h2 style="text-align: left; margin-bottom: var(--space-6);">Active Bookings</h2>
         
-        <div style="overflow-x: auto;">
+        <div class="table-scroll">
           <table class="dashboard-table">
             <thead>
               <tr>
@@ -195,7 +221,7 @@
       <div id="rental-agreements" class="dashboard-pane">
         <h2 style="text-align: left; margin-bottom: var(--space-6);">Rental Agreements</h2>
         
-        <div style="overflow-x: auto;">
+        <div class="table-scroll">
           <table class="dashboard-table">
             <thead>
               <tr>
@@ -227,7 +253,7 @@
       <div id="rental-history" class="dashboard-pane">
         <h2 style="text-align: left; margin-bottom: var(--space-6);">Rental History</h2>
         
-        <div style="overflow-x: auto;">
+        <div class="table-scroll">
           <table class="dashboard-table">
             <thead>
               <tr>

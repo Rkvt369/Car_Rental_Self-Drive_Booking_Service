@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initRTL();
   initNav();
+  initBackToTop();
   initReveal();
   initEstimator();
   initPanels();
@@ -18,6 +19,29 @@ document.addEventListener('DOMContentLoaded', () => {
   initSlider();
   initCounters();
 });
+
+/* ==========================================================================
+   BACK TO TOP
+   ========================================================================== */
+function initBackToTop() {
+  // Injected rather than repeated in every page's markup
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'back-to-top';
+  btn.setAttribute('aria-label', 'Back to top');
+  btn.innerHTML = '<i class="ph ph-arrow-up"></i>';
+  document.body.appendChild(btn);
+
+  const onScroll = () => btn.classList.toggle('is-visible', window.scrollY > 400);
+
+  btn.addEventListener('click', () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
 
 /* ==========================================================================
    THEME TOGGLE (Dark / Light Mode)
@@ -414,7 +438,7 @@ function initConfigurator() {
       name: 'Executive Comfort',
       blurb: 'A composed highway cruiser with adaptive damping and a whisper-quiet cabin.',
       price: 2299,
-      img: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=900',
+      img: 'assets/images/config-sedan.jpg',
       meters: { Power: 68, Comfort: 88, Efficiency: 74, Space: 62 },
       specs: ['5 Seats', 'Automatic', '2 Large Bags', '16 km/l']
     },
@@ -423,7 +447,7 @@ function initConfigurator() {
       name: 'Terrain Command',
       blurb: 'Three rows, all-wheel traction and ground clearance built for the long weekend.',
       price: 3499,
-      img: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&q=80&w=900',
+      img: 'assets/images/config-suv.jpg',
       meters: { Power: 82, Comfort: 79, Efficiency: 54, Space: 95 },
       specs: ['7 Seats', 'Automatic', '4 Large Bags', '12 km/l']
     },
@@ -432,7 +456,7 @@ function initConfigurator() {
       name: 'Eco Charge',
       blurb: 'Instant torque, zero tailpipe emissions and 480 km of real-world range.',
       price: 5999,
-      img: 'https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&q=80&w=900',
+      img: 'assets/images/config-electric.jpg',
       meters: { Power: 90, Comfort: 84, Efficiency: 98, Space: 70 },
       specs: ['5 Seats', 'Single Speed', '2 Large Bags', '480 km range']
     },
@@ -441,7 +465,7 @@ function initConfigurator() {
       name: 'Performance Elite',
       blurb: 'Hand-finished interior, launch control, and a soundtrack worth the detour.',
       price: 8999,
-      img: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&q=80&w=900',
+      img: 'assets/images/config-luxury.jpg',
       meters: { Power: 99, Comfort: 92, Efficiency: 46, Space: 40 },
       specs: ['2 Seats', 'Automatic', '1 Cabin Bag', '9 km/l']
     }

@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog | DriveGo</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/rtl.css">
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -14,6 +16,7 @@
       gap: var(--space-8);
       margin-top: var(--space-8);
     }
+
     .blog-card {
       background-color: var(--card-bg);
       border: 1px solid var(--border-color);
@@ -23,38 +26,48 @@
       display: flex;
       flex-direction: column;
     }
+
     .blog-card:hover {
       box-shadow: var(--shadow);
       transform: translateY(-4px);
     }
+
     .blog-img-wrapper {
       width: 100%;
       height: 200px;
       overflow: hidden;
     }
+
     .blog-img-wrapper img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 0.5s ease;
     }
+
     .blog-card:hover .blog-img-wrapper img {
       transform: scale(1.05);
     }
+
     .blog-content {
       padding: var(--space-6);
       flex: 1;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
     }
+
     .blog-meta {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: var(--space-4);
       font-size: var(--text-xs);
       color: var(--text-secondary);
       margin-bottom: var(--space-3);
     }
+
     .blog-category {
       background-color: var(--bg-tertiary);
       color: var(--accent);
@@ -64,14 +77,13 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
+
     .blog-title {
       font-size: var(--text-xl);
       margin-bottom: var(--space-3);
-      text-align: left;
+      text-align: center;
     }
-    html[dir="rtl"] .blog-title, body.rtl .blog-title {
-      text-align: right;
-    }
+
     .blog-excerpt {
       color: var(--text-secondary);
       font-size: var(--text-sm);
@@ -83,8 +95,15 @@
       overflow: hidden;
       flex: 1;
     }
+
+    /* Sits on the same baseline in every card, centred under the excerpt */
+    .blog-cta {
+      align-self: center;
+      margin-top: auto;
+    }
   </style>
 </head>
+
 <body>
 
   <!-- Navigation -->
@@ -124,14 +143,14 @@
       <button class="btn-icon drawer-close"><i class="ph ph-x"></i></button>
     </div>
     <nav class="nav-menu">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="home2.html" class="nav-link">Home 2</a>
-        <a href="fleet.html" class="nav-link">Fleet</a>
-        <a href="coverage.html" class="nav-link">Coverage Areas</a>
-        <a href="pricing.html" class="nav-link">Pricing</a>
-        <a href="blog.html" class="nav-link active">Blog</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-        <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="home2.html" class="nav-link">Home 2</a>
+      <a href="fleet.html" class="nav-link">Fleet</a>
+      <a href="coverage.html" class="nav-link">Coverage Areas</a>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+      <a href="blog.html" class="nav-link active">Blog</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
     </nav>
     <div class="nav-actions" style="margin-top:auto;">
       <div style="display:flex; gap:16px; margin-bottom: 24px; justify-content:center;">
@@ -142,20 +161,23 @@
     </div>
   </div>
 
-  <main style="padding-top: 100px; padding-bottom: var(--space-16);">
-    <div class="container">
-      
-      <div style="text-align: center; margin-bottom: var(--space-12);">
+  <main style="padding-top: 80px; padding-bottom: var(--space-16);">
+
+    <section class="page-hero">
+      <div class="container">
         <h1>DriveGo Journal</h1>
         <p class="text-subheading">Road trip guides, driving tips, and the latest from our fleet.</p>
       </div>
+    </section>
+
+    <div class="container">
 
       <div class="blog-grid">
-        
+
         <!-- Post 1 -->
         <article class="blog-card">
           <div class="blog-img-wrapper">
-            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80&w=800" alt="Road Trip">
+            <img src="assets/images/blog-highway-1-roadtrip.jpg" alt="Road Trip">
           </div>
           <div class="blog-content">
             <div class="blog-meta">
@@ -163,15 +185,17 @@
               <span><i class="ph ph-calendar"></i> Oct 12, 2026</span>
             </div>
             <h3 class="blog-title">The Ultimate West Coast Highway 1 Itinerary</h3>
-            <p class="blog-excerpt">Planning a drive down the iconic Pacific Coast Highway? Here are the must-stop spots, hidden beaches, and the best vehicle to tackle the scenic curves.</p>
-            <a href="blog-single.html" class="btn btn-outline" style="align-self: flex-start; margin-top: auto;">Read More</a>
+            <p class="blog-excerpt">Planning a drive down the iconic Pacific Coast Highway? Here are the must-stop
+              spots, hidden beaches, and the best vehicle to tackle the scenic curves.</p>
+            <a href="blog-single.html" class="btn btn-outline blog-cta">Read
+              More</a>
           </div>
         </article>
 
         <!-- Post 2 -->
         <article class="blog-card">
           <div class="blog-img-wrapper">
-            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=800" alt="EV Charging">
+            <img src="assets/images/blog-ev-charging-range.jpg" alt="EV Charging">
           </div>
           <div class="blog-content">
             <div class="blog-meta">
@@ -179,15 +203,17 @@
               <span><i class="ph ph-calendar"></i> Sep 28, 2026</span>
             </div>
             <h3 class="blog-title">Demystifying EV Rentals: Range Anxiety Solved</h3>
-            <p class="blog-excerpt">Renting an electric vehicle for the first time? We break down how charging works, how to plan your route, and why it's the smoothest drive you'll ever have.</p>
-            <a href="blog-single.html" class="btn btn-outline" style="align-self: flex-start; margin-top: auto;">Read More</a>
+            <p class="blog-excerpt">Renting an electric vehicle for the first time? We break down how charging works,
+              how to plan your route, and why it's the smoothest drive you'll ever have.</p>
+            <a href="blog-single.html" class="btn btn-outline blog-cta">Read
+              More</a>
           </div>
         </article>
 
         <!-- Post 3 -->
         <article class="blog-card">
           <div class="blog-img-wrapper">
-            <img src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&q=80&w=800" alt="Winter Driving">
+            <img src="assets/images/blog-winter-driving-tips.jpg" alt="Winter Driving">
           </div>
           <div class="blog-content">
             <div class="blog-meta">
@@ -195,15 +221,17 @@
               <span><i class="ph ph-calendar"></i> Sep 15, 2026</span>
             </div>
             <h3 class="blog-title">Top 5 Tips for Safe Winter Driving</h3>
-            <p class="blog-excerpt">Heading up to the mountains this winter? Ensure your safety with these essential cold-weather driving techniques and find out which SUVs are equipped for snow.</p>
-            <a href="blog-single.html" class="btn btn-outline" style="align-self: flex-start; margin-top: auto;">Read More</a>
+            <p class="blog-excerpt">Heading up to the mountains this winter? Ensure your safety with these essential
+              cold-weather driving techniques and find out which SUVs are equipped for snow.</p>
+            <a href="blog-single.html" class="btn btn-outline blog-cta">Read
+              More</a>
           </div>
         </article>
 
         <!-- Post 4 -->
         <article class="blog-card">
           <div class="blog-img-wrapper">
-            <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&q=80&w=800" alt="Car dashboard on a desert road">
+            <img src="assets/images/blog-selfdrive-vs-chauffeur.jpg" alt="Car dashboard on a desert road">
           </div>
           <div class="blog-content">
             <div class="blog-meta">
@@ -211,15 +239,17 @@
               <span><i class="ph ph-calendar"></i> Aug 30, 2026</span>
             </div>
             <h3 class="blog-title">Self-Drive vs. Chauffeur: Which One Fits Your Trip?</h3>
-            <p class="blog-excerpt">Freedom on your own schedule or someone else at the wheel? We compare cost, comfort, and control so you can pick the right option before you book.</p>
-            <a href="blog-single.html" class="btn btn-outline" style="align-self: flex-start; margin-top: auto;">Read More</a>
+            <p class="blog-excerpt">Freedom on your own schedule or someone else at the wheel? We compare cost, comfort,
+              and control so you can pick the right option before you book.</p>
+            <a href="blog-single.html" class="btn btn-outline blog-cta">Read
+              More</a>
           </div>
         </article>
 
         <!-- Post 5 -->
         <article class="blog-card">
           <div class="blog-img-wrapper">
-            <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&q=80&w=800" alt="Person inspecting a rental car">
+            <img src="assets/images/blog-pickup-checklist.jpg" alt="Person inspecting a rental car">
           </div>
           <div class="blog-content">
             <div class="blog-meta">
@@ -227,15 +257,17 @@
               <span><i class="ph ph-calendar"></i> Aug 18, 2026</span>
             </div>
             <h3 class="blog-title">The 10-Minute Pickup Checklist Every Renter Should Use</h3>
-            <p class="blog-excerpt">Ten minutes at handover saves hours of disputes later. Here is exactly what to photograph, test, and confirm before you drive off the lot.</p>
-            <a href="blog-single.html" class="btn btn-outline" style="align-self: flex-start; margin-top: auto;">Read More</a>
+            <p class="blog-excerpt">Ten minutes at handover saves hours of disputes later. Here is exactly what to
+              photograph, test, and confirm before you drive off the lot.</p>
+            <a href="blog-single.html" class="btn btn-outline blog-cta">Read
+              More</a>
           </div>
         </article>
 
         <!-- Post 6 -->
         <article class="blog-card">
           <div class="blog-img-wrapper">
-            <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&q=80&w=800" alt="Car on a coastal weekend drive">
+            <img src="assets/images/blog-weekend-escapes-fleet.jpg" alt="Car on a coastal weekend drive">
           </div>
           <div class="blog-content">
             <div class="blog-meta">
@@ -243,19 +275,22 @@
               <span><i class="ph ph-calendar"></i> Aug 04, 2026</span>
             </div>
             <h3 class="blog-title">Weekend Escapes: Matching the Right Car to the Right Road</h3>
-            <p class="blog-excerpt">A hatchback for city lanes, an SUV for hill climbs, a convertible for the coast. A practical guide to choosing from our fleet by terrain and trip length.</p>
-            <a href="blog-single.html" class="btn btn-outline" style="align-self: flex-start; margin-top: auto;">Read More</a>
+            <p class="blog-excerpt">A hatchback for city lanes, an SUV for hill climbs, a convertible for the coast. A
+              practical guide to choosing from our fleet by terrain and trip length.</p>
+            <a href="blog-single.html" class="btn btn-outline blog-cta">Read
+              More</a>
           </div>
         </article>
 
       </div>
-
       <!-- Pagination -->
       <div style="display: flex; justify-content: center; gap: var(--space-2); margin-top: var(--space-12);">
-        <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4); background-color: var(--accent); color: #fff; border-color: var(--accent);">1</button>
+        <button class="btn btn-outline"
+          style="padding: var(--space-2) var(--space-4); background-color: var(--accent); color: #fff; border-color: var(--accent);">1</button>
         <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4);">2</button>
         <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4);">3</button>
-        <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4);"><i class="ph ph-caret-right"></i></button>
+        <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4);"><i
+            class="ph ph-caret-right"></i></button>
       </div>
 
     </div>
@@ -269,7 +304,8 @@
           <a href="index.html" class="logo" style="margin-bottom: var(--space-4);">
             <i class="ph-fill ph-steering-wheel logo-icon"></i> Drive<span class="logo-accent">Go</span>
           </a>
-          <p style="color: var(--text-secondary); font-size: var(--text-sm); margin-bottom: var(--space-4);">Premium self-drive car rental service. Engineered for reliability, built for the open road.</p>
+          <p style="color: var(--text-secondary); font-size: var(--text-sm); margin-bottom: var(--space-4);">Premium
+            self-drive car rental service. Engineered for reliability, built for the open road.</p>
           <div style="display: flex; gap: var(--space-2);">
             <a href="#" class="btn-icon"><i class="ph ph-instagram-logo"></i></a>
             <a href="#" class="btn-icon"><i class="ph ph-x-logo"></i></a>
@@ -312,4 +348,5 @@
 
   <script src="assets/js/main.js"></script>
 </body>
+
 </html>

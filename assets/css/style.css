@@ -7,6 +7,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
+  /* Tells the browser which palette to render native controls in — date
+     pickers, select dropdowns, scrollbars. Without it the calendar icon
+     stays dark and disappears against a dark input. */
+  color-scheme: light;
+
   /* Colors - Light Theme */
   --bg-primary: #F5F6F8;
   --bg-secondary: #FFFFFF;
@@ -73,6 +78,8 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
+
   /* Colors - Dark Theme */
   --bg-primary: #0C0E11;
   --bg-secondary: #14171B;
@@ -416,17 +423,27 @@ h4 { font-size: clamp(var(--text-xl), 2vw, var(--text-2xl)); font-weight: 500; }
   height: 80px;
 }
 
+/* Wheel mark and both words share the accent red */
 .logo {
   font-family: var(--font-heading);
   font-size: var(--text-2xl);
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--accent);
   display: flex;
   align-items: center;
   gap: var(--space-2);
 }
 
+.logo-icon,
 .logo-accent {
+  color: var(--accent);
+}
+
+/* The logo is a link on every page, but it stays visually static */
+.logo:hover,
+.logo:focus,
+.logo:hover .logo-icon,
+.logo:hover .logo-accent {
   color: var(--accent);
 }
 
@@ -597,6 +614,34 @@ html[dir="rtl"] .drawer.active, body.rtl .drawer.active {
   }
 }
 
+/* Short screens: tighten the drawer so the Login button stays in view */
+@media (max-width: 480px) {
+  .drawer {
+    padding: var(--space-6) var(--space-6) var(--space-4);
+    overflow-y: auto;
+  }
+
+  .drawer .nav-menu {
+    margin-top: var(--space-6);
+    gap: var(--space-4);
+  }
+
+  .drawer .nav-link {
+    font-size: var(--text-lg);
+    padding: var(--space-3) 0;
+  }
+
+  /* Inline margin on the toggle row needs overriding */
+  .drawer .nav-actions > div {
+    margin-bottom: var(--space-4) !important;
+  }
+
+  .drawer .nav-actions .btn-icon {
+    width: 36px;
+    height: 36px;
+  }
+}
+
 @media (max-width: 360px) {
   .drawer {
     width: 100%;
@@ -610,6 +655,50 @@ html[dir="rtl"] .drawer.active, body.rtl .drawer.active {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(272px, 1fr));
   gap: var(--space-6);
+}
+
+/* Homepage fleet preview: fixed 4 / 2 / 1 rhythm rather than auto-fit */
+.vehicle-grid-home {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+  .vehicle-grid-home {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .vehicle-grid-home {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Three-up preview: 3 / 2 / 1, with a lone third card centred */
+.vehicle-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 992px) {
+  .vehicle-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vehicle-grid-3 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - (var(--space-6) / 2));
+  }
+}
+
+@media (max-width: 600px) {
+  .vehicle-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vehicle-grid-3 > :last-child:nth-child(odd) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+  }
 }
 
 .vehicle-card {
@@ -725,21 +814,36 @@ html[dir="rtl"] .drawer.active, body.rtl .drawer.active {
 .auth-wrapper {
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: var(--space-6);
   background-color: var(--bg-primary);
-  padding: var(--space-4);
+  padding: var(--space-8) var(--space-4);
 }
 
 .auth-card {
+  position: relative;
   width: 100%;
-  max-width: 440px;
+  max-width: 460px;
   background-color: var(--card-bg);
-  padding: var(--space-8);
-  border-radius: var(--radius);
+  padding: var(--space-12) var(--space-8) var(--space-8);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
   border: 1px solid var(--border-color);
   text-align: center;
+  overflow: hidden;
+}
+
+/* Accent rule across the top edge of the card */
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-accent);
 }
 
 .auth-card .logo {
@@ -747,13 +851,142 @@ html[dir="rtl"] .drawer.active, body.rtl .drawer.active {
   margin-bottom: var(--space-8);
 }
 
+.auth-title {
+  font-size: var(--text-3xl);
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin-bottom: var(--space-3);
+}
+
+.auth-sub {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  margin-bottom: var(--space-8);
+}
+
+.auth-form .form-group {
+  margin-bottom: var(--space-4);
+}
+
+/* Password field with a reveal control */
+.password-field {
+  position: relative;
+}
+
+.password-field .form-control {
+  padding-right: 46px;
+}
+
+html[dir="rtl"] .password-field .form-control,
+body.rtl .password-field .form-control {
+  padding-right: var(--space-4);
+  padding-left: 46px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 18px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+html[dir="rtl"] .password-toggle,
+body.rtl .password-toggle {
+  right: auto;
+  left: 6px;
+}
+
+.password-toggle:hover {
+  color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+/* "Remember me" / "Forgot password" line */
+.auth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  font-size: var(--text-sm);
+}
+
+.auth-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.auth-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.auth-link {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.auth-link:hover {
+  color: var(--accent-hover);
+}
+
+/* Terms consent block */
+.auth-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  text-align: left;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.auth-consent input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.btn-auth {
+  height: 52px;
+  font-size: var(--text-base);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
 .auth-divider {
   display: flex;
   align-items: center;
+  gap: var(--space-4);
   text-align: center;
-  margin: var(--space-6) 0;
+  margin: var(--space-8) 0 var(--space-6);
   color: var(--text-secondary);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
 }
 
 .auth-divider::before,
@@ -761,6 +994,88 @@ html[dir="rtl"] .drawer.active, body.rtl .drawer.active {
   content: '';
   flex: 1;
   border-bottom: 1px solid var(--border-color);
+}
+
+.auth-socials {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.btn-social {
+  height: 48px;
+  gap: var(--space-3);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.btn-social i {
+  font-size: 20px;
+}
+
+/* Brand marks: Google keeps its own colours, Apple follows the text colour */
+.btn-social svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.auth-foot {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-color);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.auth-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.auth-back:hover {
+  color: var(--accent);
+}
+
+/* Theme / RTL controls, pinned to the page corner on wider screens */
+.auth-actions {
+  position: fixed;
+  top: var(--space-6);
+  right: var(--space-6);
+  z-index: 10;
+  display: flex;
+  gap: var(--space-2);
+}
+
+html[dir="rtl"] .auth-actions,
+body.rtl .auth-actions {
+  right: auto;
+  left: var(--space-6);
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: var(--space-8) var(--space-4) var(--space-6);
+  }
+  .auth-title {
+    font-size: var(--text-2xl);
+  }
+
+  /* Drop into the flow above the card so the icons never sit on top of it */
+  .auth-actions {
+    position: static;
+    width: 100%;
+    max-width: 460px;
+    justify-content: flex-end;
+    margin-bottom: calc(var(--space-2) * -1);
+  }
+  html[dir="rtl"] .auth-actions,
+  body.rtl .auth-actions {
+    justify-content: flex-start;
+  }
 }
 
 .auth-divider::before { margin-right: var(--space-4); }
@@ -803,6 +1118,18 @@ html[dir="rtl"] .form-group, body.rtl .form-group {
   border-color: var(--text-secondary);
 }
 
+/* Native date/time picker button — colour follows color-scheme on :root */
+.form-control::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.2s ease;
+}
+
+.form-control:hover::-webkit-calendar-picker-indicator,
+.form-control:focus::-webkit-calendar-picker-indicator {
+  opacity: 1;
+}
+
 .form-control:focus {
   outline: none;
   border-color: var(--accent);
@@ -821,6 +1148,11 @@ html[dir="rtl"] .form-group, body.rtl .form-group {
 }
 
 .form-control.is-invalid ~ .form-error {
+  display: block;
+}
+
+/* Same, when the input is wrapped by a password reveal field */
+.password-field:has(.form-control.is-invalid) ~ .form-error {
   display: block;
 }
 
@@ -855,6 +1187,21 @@ html[dir="rtl"] .form-group, body.rtl .form-group {
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: var(--space-4);
   align-items: end;
+}
+
+/* Once the submit button wraps onto its own row it would sit alone in the
+   first column, so give it the full row and centre it. */
+@media (max-width: 768px) {
+  .availability-form .form-group:last-child {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .availability-form .form-group:last-child .btn {
+    width: 100%;
+    max-width: 340px;
+  }
 }
 
 /* ==========================================================================
@@ -912,9 +1259,17 @@ html[dir="rtl"] .footer h4, body.rtl .footer h4 {
   }
 }
 
+/* Stays a left-aligned 2 x 2 at tablet widths */
 @media (max-width: 768px) {
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-6);
+  }
+}
+
+@media (max-width: 400px) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
     text-align: center;
   }
   .footer h4 {
@@ -922,6 +1277,10 @@ html[dir="rtl"] .footer h4, body.rtl .footer h4 {
   }
   html[dir="rtl"] .footer h4, body.rtl .footer h4 {
     text-align: center;
+  }
+  .footer-grid > :first-child .logo,
+  .footer-grid > :first-child > div {
+    justify-content: center;
   }
 }
 
@@ -934,10 +1293,71 @@ html[dir="rtl"] .footer h4, body.rtl .footer h4 {
   padding-top: 80px;
 }
 
+/* The dashboard header has no drawer to fold its controls into, so the
+   toggles stay visible at every width. */
+@media (max-width: 1024px) {
+  .dashboard-header .nav-actions .theme-toggle,
+  .dashboard-header .nav-actions .rtl-toggle {
+    display: flex;
+  }
+}
+
+.dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Only used once the sidebar goes off-canvas */
+.dashboard-menu-toggle {
+  display: none;
+  font-size: 22px;
+}
+
+.dashboard-overlay {
+  display: none;
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 940;
+  background-color: rgba(8, 10, 13, 0.5);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.dashboard-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Profile icon in the dashboard header */
+.nav-avatar i {
+  font-size: 22px;
+}
+
+.nav-avatar:hover {
+  color: var(--accent);
+}
+
+/* Height follows the links rather than stretching to the viewport, and the
+   panel sticks under the header while a long pane scrolls. */
 .dashboard-sidebar {
+  position: sticky;
+  top: 80px;
+  align-self: flex-start;
   width: 280px;
+  height: fit-content;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
   background-color: var(--bg-secondary);
   border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  border-bottom-right-radius: var(--radius);
   padding: var(--space-6) 0;
   display: flex;
   flex-direction: column;
@@ -946,6 +1366,8 @@ html[dir="rtl"] .footer h4, body.rtl .footer h4 {
 html[dir="rtl"] .dashboard-sidebar, body.rtl .dashboard-sidebar {
   border-right: none;
   border-left: 1px solid var(--border-color);
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: var(--radius);
 }
 
 .dashboard-nav-link {
@@ -975,6 +1397,13 @@ html[dir="rtl"] .dashboard-nav-link:hover, html[dir="rtl"] .dashboard-nav-link.a
 body.rtl .dashboard-nav-link:hover, body.rtl .dashboard-nav-link.active {
   border-left-color: transparent;
   border-right-color: var(--accent);
+}
+
+/* Follows the nav directly instead of being pushed to the viewport floor */
+.dashboard-nav-logout {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-color);
 }
 
 .dashboard-nav-link i {
@@ -1061,6 +1490,175 @@ html[dir="rtl"] .dashboard-nav-link:hover i, body.rtl .dashboard-nav-link:hover 
   color: var(--text-secondary);
 }
 
+/* Welcome banner on the overview pane */
+.welcome-banner {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  color: #FFFFFF;
+  background: radial-gradient(120% 140% at 0% 0%, #E8442F 0%, #B4241A 55%, #8E1A12 100%);
+  box-shadow: var(--shadow);
+}
+
+/* Same diagonal speed lines as the marketing CTA banner */
+.welcome-banner::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  background: repeating-linear-gradient(115deg,
+      rgba(255, 255, 255, 0.07) 0 2px,
+      transparent 2px 26px);
+  pointer-events: none;
+}
+
+.welcome-copy {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.welcome-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: rgba(255, 255, 255, 0.14);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.welcome-copy h2 {
+  text-align: left;
+  color: #FFFFFF;
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-2);
+}
+
+html[dir="rtl"] .welcome-copy h2, body.rtl .welcome-copy h2 {
+  text-align: right;
+}
+
+.welcome-copy p {
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: var(--space-6);
+  max-width: 52ch;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.welcome-actions .btn {
+  padding: var(--space-3) var(--space-6);
+}
+
+/* Reward points capsule */
+.welcome-aside {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-6) var(--space-8);
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  text-align: center;
+}
+
+.welcome-aside i {
+  font-size: 26px;
+  margin-bottom: var(--space-2);
+  opacity: 0.9;
+}
+
+.welcome-aside-value {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.welcome-aside-label {
+  font-size: var(--text-xs);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+@media (max-width: 768px) {
+  .welcome-banner {
+    padding: var(--space-6);
+    gap: var(--space-6);
+  }
+  .welcome-copy h2 {
+    font-size: var(--text-2xl);
+  }
+  .welcome-aside {
+    flex: 1 1 100%;
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+  .welcome-aside i {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .welcome-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Scroll container for the dashboard tables. The table keeps a min-width so
+   it genuinely overflows on narrow screens instead of crushing its columns. */
+.table-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-bottom: var(--space-3);
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  background-color: var(--bg-tertiary);
+  border-radius: 999px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border: none;
+  border-radius: 999px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent);
+}
+
 .dashboard-table {
   width: 100%;
   border-collapse: collapse;
@@ -1068,6 +1666,46 @@ html[dir="rtl"] .dashboard-nav-link:hover i, body.rtl .dashboard-nav-link:hover 
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow);
+}
+
+@media (max-width: 768px) {
+  .table-scroll table {
+    min-width: 680px;
+  }
+  /* Cells stay on one line — scrolling is the affordance, not wrapping */
+  .table-scroll table th,
+  .table-scroll table td {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .table-scroll {
+    /* Keeps the bar clear of the rounded table corners */
+    padding-bottom: var(--space-2);
+    /* Accent thumb so the bar is unmistakable on a small screen (Firefox) */
+    scrollbar-color: var(--accent) var(--bg-tertiary);
+  }
+  .table-scroll::-webkit-scrollbar {
+    height: 10px;
+  }
+  .table-scroll::-webkit-scrollbar-track {
+    background-color: var(--bg-tertiary);
+    border-radius: 999px;
+  }
+  .table-scroll::-webkit-scrollbar-thumb {
+    background: var(--gradient-accent);
+    border-radius: 999px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  }
+  .table-scroll table {
+    min-width: 600px;
+  }
+  .table-scroll table th,
+  .table-scroll table td {
+    padding: var(--space-3);
+    font-size: var(--text-sm);
+  }
 }
 
 .dashboard-table th, .dashboard-table td {
@@ -1171,22 +1809,129 @@ body.rtl .dashboard-table th, body.rtl .dashboard-table td {
   .dashboard-layout {
     flex-direction: column;
   }
+  .dashboard-menu-toggle {
+    display: flex;
+  }
+
+  /* Sidebar slides in from the edge instead of taking layout space */
   .dashboard-sidebar {
-    width: 100%;
+    position: fixed;
+    top: 80px;
+    left: 0;
+    bottom: 0;
+    z-index: 950;
+    width: 272px;
+    max-width: 82vw;
+    height: auto;
+    max-height: none;
+    border-radius: 0;
+    padding: var(--space-4) 0;
+    border-right: 1px solid var(--border-color);
+    border-bottom: none;
+    background-color: var(--bg-secondary);
+    box-shadow: var(--shadow-lg);
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  html[dir="rtl"] .dashboard-sidebar, body.rtl .dashboard-sidebar {
+    left: auto;
+    right: 0;
     border-right: none;
-    border-bottom: 1px solid var(--border-color);
-    flex-direction: row;
-    overflow-x: auto;
-    padding: 0;
+    border-left: 1px solid var(--border-color);
+    transform: translateX(100%);
   }
-  .dashboard-nav-link {
-    padding: var(--space-4);
-    white-space: nowrap;
-    border-left: none !important;
-    border-bottom: 3px solid transparent;
+
+  .dashboard-sidebar.is-open,
+  html[dir="rtl"] .dashboard-sidebar.is-open,
+  body.rtl .dashboard-sidebar.is-open {
+    transform: translateX(0);
   }
-  .dashboard-nav-link.active {
-    border-bottom: 3px solid var(--accent);
+
+  .dashboard-overlay {
+    display: block;
+  }
+}
+
+@media (max-width: 420px) {
+  .dashboard-sidebar {
+    width: 260px;
+  }
+
+  /* Tighten the header controls so they do not sprawl on a narrow screen */
+  .dashboard-header .nav-container {
+    padding: 0 var(--space-4) !important;
+  }
+
+  .dashboard-header .nav-actions {
+    gap: 0;
+  }
+
+  .dashboard-header .nav-actions .btn-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .dashboard-brand {
+    gap: var(--space-1);
+  }
+}
+
+/* ==========================================================================
+   BACK TO TOP
+   ========================================================================== */
+.back-to-top {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: 990;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--gradient-accent);
+  color: #FFFFFF;
+  font-size: 22px;
+  box-shadow: var(--shadow-glow);
+  cursor: pointer;
+  /* Hidden until the page has been scrolled a screenful */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, visibility 0.3s ease,
+              transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+}
+
+html[dir="rtl"] .back-to-top, body.rtl .back-to-top {
+  right: auto;
+  left: var(--space-6);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -12px rgba(217, 45, 32, 0.65);
+}
+
+.back-to-top:active {
+  transform: translateY(0) scale(0.94);
+}
+
+@media (max-width: 480px) {
+  .back-to-top {
+    right: var(--space-4);
+    bottom: var(--space-4);
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
   }
 }
 
@@ -1280,6 +2025,33 @@ body.rtl .dashboard-table th, body.rtl .dashboard-table td {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
+}
+
+/* Full-width intro band for interior pages, so the heading reads as a hero
+   rather than blending into the content below it. */
+.page-hero {
+  padding: var(--space-16) 0 var(--space-12);
+  margin-bottom: var(--space-12);
+  text-align: center;
+  background:
+    radial-gradient(70% 130% at 50% 0%, var(--accent-soft) 0%, transparent 62%),
+    var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.page-hero h1 {
+  margin-bottom: var(--space-4);
+}
+
+.page-hero .text-subheading {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .page-hero {
+    padding: var(--space-12) 0 var(--space-8);
+    margin-bottom: var(--space-8);
+  }
 }
 
 /* Muted band used to separate alternating sections */
@@ -1420,6 +2192,302 @@ body.rtl .dashboard-table th, body.rtl .dashboard-table td {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
   .marquee { overflow-x: auto; }
+}
+
+/* ==========================================================================
+   TESTIMONIAL CARDS
+   ========================================================================== */
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.testimonial-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-8);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  transition: transform 0.3s var(--ease-out), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+/* Oversized quote glyph anchored to the card corner */
+.testimonial-mark {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
+  font-size: 44px;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.14;
+  transition: opacity 0.3s ease, transform 0.35s var(--ease-out);
+}
+
+html[dir="rtl"] .testimonial-mark, body.rtl .testimonial-mark {
+  right: auto;
+  left: var(--space-6);
+}
+
+.testimonial-card:hover .testimonial-mark {
+  opacity: 0.26;
+  transform: scale(1.08);
+}
+
+.testimonial-card .stars {
+  margin-bottom: var(--space-4);
+}
+
+.testimonial-card blockquote {
+  flex: 1;
+  margin-bottom: var(--space-6);
+  color: var(--text-primary);
+  font-size: var(--text-base);
+  line-height: 1.7;
+}
+
+.testimonial-card blockquote::before { content: '\201C'; }
+.testimonial-card blockquote::after  { content: '\201D'; }
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-color);
+}
+
+.testimonial-avatar {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  /* Shows while the portrait loads and if it ever fails */
+  background-color: var(--bg-tertiary);
+  border: 2px solid var(--border-color);
+  transition: border-color 0.3s ease;
+}
+
+.testimonial-card:hover .testimonial-avatar {
+  border-color: var(--accent);
+}
+
+.testimonial-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  min-width: 0;
+}
+
+html[dir="rtl"] .testimonial-meta, body.rtl .testimonial-meta {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.testimonial-meta strong {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.testimonial-meta small {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+/* Two up, with the odd third card centred across the row below it */
+@media (max-width: 992px) {
+  .testimonial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .testimonial-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - (var(--space-6) / 2));
+  }
+}
+
+@media (max-width: 600px) {
+  .testimonial-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .testimonial-card:last-child:nth-child(odd) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+  }
+  .testimonial-card {
+    padding: var(--space-6);
+  }
+}
+
+/* ==========================================================================
+   CTA BANNER
+   ========================================================================== */
+.cta-banner {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  color: #FFFFFF;
+  background:
+    radial-gradient(120% 120% at 0% 0%, #E8442F 0%, #B4241A 55%, #8E1A12 100%);
+  isolation: isolate;
+}
+
+/* Diagonal speed lines */
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: repeating-linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.07) 0 2px,
+    transparent 2px 26px
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Vignette so the copy sits on a calmer centre */
+.cta-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 90% at 50% 50%, transparent 30%, rgba(74, 12, 8, 0.45) 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cta-banner > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.cta-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 14px;
+  margin-bottom: var(--space-4);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.cta-title {
+  color: #FFFFFF;
+  margin-bottom: var(--space-4);
+}
+
+.cta-sub {
+  font-size: var(--text-lg);
+  max-width: 620px;
+  margin: 0 auto var(--space-8);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: center;
+}
+
+/* Solid white primary action */
+.btn-cta {
+  background-color: #FFFFFF;
+  color: var(--accent);
+  font-weight: 600;
+  padding: var(--space-4) var(--space-8);
+  box-shadow: 0 10px 24px -10px rgba(59, 8, 5, 0.6);
+}
+
+.btn-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 44px -14px rgba(59, 8, 5, 0.75);
+  color: var(--accent-hover);
+}
+
+.btn-cta i {
+  transition: transform 0.35s var(--ease-out);
+}
+
+.btn-cta:hover i {
+  transform: translateX(5px);
+}
+
+html[dir="rtl"] .btn-cta:hover i,
+body.rtl .btn-cta:hover i {
+  transform: translateX(-5px);
+}
+
+/* Outlined action on the red field */
+.btn-cta-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #FFFFFF;
+  padding: var(--space-4) var(--space-8);
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.btn-cta-ghost:hover {
+  transform: translateY(-3px);
+  border-color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 36px -16px rgba(59, 8, 5, 0.8);
+}
+
+/* Reassurance line under the buttons */
+.cta-points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3) var(--space-8);
+  margin-top: var(--space-8);
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cta-points span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.cta-points i {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+@media (max-width: 600px) {
+  .cta-actions .btn {
+    width: 100%;
+  }
+  .cta-points {
+    gap: var(--space-2) var(--space-4);
+    font-size: var(--text-xs);
+  }
 }
 
 /* ==========================================================================
@@ -1929,6 +2997,23 @@ body.rtl .dashboard-table th, body.rtl .dashboard-table td {
 
 @media (max-width: 900px) {
   .configurator { grid-template-columns: 1fr; gap: var(--space-8); }
+}
+
+/* On a narrow stage a fixed 320px height crops the car, so let the image
+   keep its own ratio and show the whole vehicle. */
+@media (max-width: 600px) {
+  .config-stage {
+    min-height: 0;
+    padding: var(--space-4);
+  }
+  .config-stage img {
+    height: auto;
+    object-fit: contain;
+  }
+  .config-tag {
+    top: var(--space-4);
+    left: var(--space-4);
+  }
 }
 
 /* ==========================================================================
