@@ -1201,6 +1201,8 @@ html[dir="rtl"] .form-group, body.rtl .form-group {
 .availability-form {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  width: 100%;
+  min-width: 0;
   gap: var(--space-4);
   align-items: end;
 }
@@ -1208,13 +1210,13 @@ html[dir="rtl"] .form-group, body.rtl .form-group {
 /* Once the submit button wraps onto its own row it would sit alone in the
    first column, so give it the full row and centre it. */
 @media (max-width: 768px) {
-  .availability-form .form-group:last-child {
+  .availability-form > .form-group:last-child {
     grid-column: 1 / -1;
     display: flex;
     justify-content: center;
   }
 
-  .availability-form .form-group:last-child .btn {
+  .availability-form > .form-group:last-child .btn {
     width: 100%;
     max-width: 340px;
   }
@@ -1881,7 +1883,7 @@ body.rtl .dashboard-table th, body.rtl .dashboard-table td {
   }
 
   .dashboard-header .nav-actions {
-    gap: 0;
+    gap: var(--space-2);
   }
 
   .dashboard-header .nav-actions .btn-icon {
@@ -3200,4 +3202,111 @@ body.rtl .btn-cta:hover i {
 
 @media (max-width: 600px) {
   .slide { padding: var(--space-8) var(--space-6); }
+}
+
+/* Hero background photo. Held back with a light filter and a soft vertical
+   fade only — no centre wash, so the photo stays clean behind the copy. */
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('../images/hero-bg-coastal-drive.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.3;
+  filter: grayscale(35%) contrast(0.95) brightness(1.12);
+}
+
+/* Vertical fade — blends the photo into the page top and bottom */
+.hero-bg-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(245, 246, 248, 0.55) 0%,
+    rgba(245, 246, 248, 0.15) 45%,
+    rgba(245, 246, 248, 0.75) 100%);
+}
+
+[data-theme="dark"] .hero-bg-image {
+  opacity: 0.55;
+  filter: grayscale(85%) brightness(0.6) contrast(1.05);
+}
+
+[data-theme="dark"] .hero-bg-image::after {
+  background: linear-gradient(180deg,
+    rgba(12, 14, 17, 0.55) 0%,
+    rgba(12, 14, 17, 0.12) 40%,
+    rgba(12, 14, 17, 0.75) 100%);
+}
+
+
+/* Hero copy sits over a photo, so it carries more weight and a soft halo
+   than body text elsewhere — enough to stay legible where the scrim is thin. */
+.hero-section h1 {
+  text-shadow: 0 1px 24px rgba(245, 246, 248, 0.9), 0 1px 3px rgba(245, 246, 248, 0.8);
+}
+
+.hero-section .text-subheading {
+  color: var(--text-primary);
+  font-weight: 500;
+  text-shadow: 0 1px 16px rgba(245, 246, 248, 0.95);
+}
+
+.hero-section .eyebrow {
+  color: var(--text-primary);
+  text-shadow: 0 1px 14px rgba(245, 246, 248, 0.95);
+}
+
+/* Trust stats — small type over a photo, so they need primary colour, a
+   little extra weight, and a halo to hold their own. */
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-shadow: 0 1px 12px rgba(245, 246, 248, 0.98), 0 1px 2px rgba(245, 246, 248, 0.9);
+}
+
+[data-theme="dark"] .hero-section h1 {
+  text-shadow: 0 1px 24px rgba(12, 14, 17, 0.9), 0 1px 3px rgba(12, 14, 17, 0.8);
+}
+
+[data-theme="dark"] .hero-section .text-subheading,
+[data-theme="dark"] .hero-section .eyebrow {
+  text-shadow: 0 1px 16px rgba(12, 14, 17, 0.95);
+}
+
+[data-theme="dark"] .hero-stats {
+  text-shadow: 0 1px 12px rgba(12, 14, 17, 0.98), 0 1px 2px rgba(12, 14, 17, 0.9);
+}
+
+/* Gradient text is background-clipped, so an inherited text-shadow paints a
+   pale halo straight through the transparent glyphs — keep it off. */
+.hero-section h1 .text-gradient,
+[data-theme="dark"] .hero-section h1 .text-gradient {
+  text-shadow: none;
+}
+
+/* ---------- Brand logo (SVG) ---------- */
+/* One height everywhere: header, footer, and the auth cards. */
+.logo-img {
+  height: 48px;
+  width: auto;
+  display: block;
+}
+
+
+@media (max-width: 768px) {
+  .logo-img {
+    height: 40px;
+  }
+
+  /* Auth cards have room to spare on small screens - give the mark a bit more presence. */
+  .auth-card .logo-img {
+    height: 48px;
+  }
 }
